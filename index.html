@@ -6,7 +6,7 @@
 <title>Coliseo Brood War</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/style.css?v=2p27"></head><body>
 <div class="stage">
  <div class="hud">
@@ -42,14 +42,14 @@ if(window.ResizeObserver&&h)new ResizeObserver(f).observe(h)})();</script>
 document.addEventListener('dblclick',ev,{passive:false});
 document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('touchend',function(e){var t=Date.now(),el=e.target&&e.target.closest?e.target.closest('button,select,input,textarea,label,a'):null;if(t-last<350&&!el)e.preventDefault();last=t},{passive:false})})();</script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
-<script src="js/config.js?v=2p21"></script>
-<script src="js/audio_data.js?v=2p21"></script>
-<script src="js/audio.js?v=2p21"></script>
+<script src="js/config.js?v=2p28"></script>
+<script>/* solo hace falta al abrir index.html con doble clic */if(location.protocol==='file:')document.write('<script src="js/audio_data.js?v=2p28"><\/script>')</script>
+<script src="js/audio.js?v=2p28"></script>
 <script src="js/granada_fx.js?v=2p21"></script>
 <script src="js/battlecruiser.js?v=2p21"></script>
 <script src="js/mascota.js?v=2p21"></script>
 <script src="js/game.js?v=2p21"></script>
-<script src="js/online.js?v=2p26"></script>
-<script src="js/cursores.js?v=2p21"></script>
+<script src="js/online.js?v=2p28"></script>
+<script>if(matchMedia('(any-pointer:fine)').matches)document.write('<script src="js/cursores_data.js?v=2p28"><\/script>')</script>
+<script src="js/cursores.js?v=2p28"></script>
 </body></html>

@@ -259,11 +259,11 @@ const CONFIG={
     on:true,                  // false = el juego abre directo en el menu
     once:false,               // true = solo la primera vez en cada sesion del navegador (al recargar la pagina no vuelve a salir)
     images:[                  // imagenes que se van alternando con zoom lento. Guardalas en assets/images/intro/ . Una sola = fija. Si un archivo no existe se salta solo
-      'assets/images/intro/intro_1.jpg',
-      'assets/images/intro/intro_2.jpg',
-      'assets/images/intro/intro_4.jpg',
-      'assets/images/intro/intro_5.jpg',
-      'assets/images/intro/intro_6.jpg'
+      'assets/images/intro/intro_1.webp',
+      'assets/images/intro/intro_2.webp',
+      'assets/images/intro/intro_4.webp',
+      'assets/images/intro/intro_5.webp',
+      'assets/images/intro/intro_6.webp'
     ],
     slideTime:6,              // segundos que se ve cada imagen antes de pasar a la siguiente
     shuffle:false,            // true = orden al azar
@@ -280,7 +280,7 @@ const CONFIG={
     fps:{arrow:8, hover:3, ring:14},   // velocidad de cada animacion (fotogramas por segundo): flecha, elipse, anillo de punteria
     canvasHover:true          // sobre un luchador el anillo pasa a elipse: verde si lo controla una persona, roja si es la IA. false = siempre el anillo
   },
-  BG_IMAGE:'assets/images/background/arena.jpg',   // fondo del coliseo (960x540); null = version dibujada por codigo
+  BG_IMAGE:'assets/images/background/arena.webp',   // fondo del coliseo (960x540); null = version dibujada por codigo
   ARENA:{cx:241, cy:129.5, rx:182, ry:84},   // elipse jugable en coordenadas logicas (mitad de los px del fondo 960x540); debe caer sobre el suelo del fondo
   AMBIENT:true,               // llamas animadas de los braseros y brasas que suben
   TORCHES:[[208,7],[270,7],[118,24],[366,24],[27,77],[453,77],[34,159],[447,159]],   // centro de la llama de cada antorcha (coordenadas logicas)
@@ -296,7 +296,7 @@ const CONFIG={
 CONFIG.ARENA_DEFAULT='coliseo';
 CONFIG.ARENAS={
   coliseo:  {nombre:'Coliseo Terran contra Zerg', bg:CONFIG.BG_IMAGE, arena:CONFIG.ARENA, torches:CONFIG.TORCHES},
-  generada: {nombre:'Coliseo alienígena de arena dual (Terran / Zerg)', bg:'assets/images/background/arena_dual.jpg',
+  generada: {nombre:'Coliseo alienígena de arena dual (Terran / Zerg)', bg:'assets/images/background/arena_dual.webp',
              arena:{cx:240, cy:128, rx:166, ry:72},
              torches:[[115,16],[365,15],[29,66],[451,67],[31,147],[449,148],[32,230],[447,230]]}
 };
@@ -317,7 +317,7 @@ const ASSETS={
   hydraDeath:'assets/images/sprites/hidralisco_muerte.png', // muerte del Hidralisco: 12 fotogramas en fila (se genera con tools/build_death_sprites.py)
   fx:{
     missile  :'assets/images/fx/misil_nuclear.png',
-    explosion:'assets/images/fx/explosion_nuclear_hoja.jpg',
+    explosion:'assets/images/fx/explosion_nuclear_hoja.webp',
     bcIcon   :'assets/images/fx/icono_baliza_bc.png',      // icono de la baliza del Battlecruiser (capsula; 96x96, se genera con tools/build_bc_icon.py)
     multiIcon:'assets/images/fx/icono_multidisparo.png',   // icono del objeto Multidisparo (64x64; se genera con tools/build_multi_icon.py)
     acidHit  :'assets/images/fx/acido_impacto.png'     // salpicadura de acido: 8 fotogramas de 31x32 (hoja de ACE_Spark; se regenera con tools/build_acid_fx.py)

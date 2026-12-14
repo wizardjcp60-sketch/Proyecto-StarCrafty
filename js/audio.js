@@ -165,7 +165,7 @@ const AUDIO={
       .then(b=>{this._buf[name]=b}).catch(()=>{this._buf[name]=0});
   },
   // Carga de antemano todos los efectos y voces (la musica no): sin esto el primer uso de cada sonido llegaba 30-60 ms tarde
-  preload(){Object.keys(this.files).forEach(n=>{if(n.indexOf('music')!==0&&n!=='tension'){this._get(n);if(!this._isVoice(n)&&n!=='nuke_explosion')this._load(n)}})},
+  preload(){Object.keys(this.files).forEach(n=>{if(n.indexOf('music')===0||n==='tension')return;if(this._isVoice(n)||n==='nuke_explosion'||!this._wa())this._get(n);else this._load(n)})},
   _kill(v){   // apaga un efecto con un fundido de 30 ms (sin chasquido)
     const i=this._act.indexOf(v);if(i>=0)this._act.splice(i,1);
     try{const t=this._ctx.currentTime;v.gn.gain.cancelScheduledValues(t);v.gn.gain.setValueAtTime(v.gn.gain.value,t);v.gn.gain.linearRampToValueAtTime(0,t+.03);v.s.stop(t+.04)}catch(e){}
@@ -213,8 +213,8 @@ const AUDIO={
     if(T0&&T0.name===name){this._playTrk(T0);return}
     if(T0){const a=T0.els[T0.i];if(a&&a._started&&isFinite(a.currentTime))this._pos[T0.name]=a.currentTime}   // recuerda donde se quedo
     if(T0)T0.els.forEach(e=>{if(!e.paused)this._out.push({el:e,g:e._g==null?1:e._g,t:0})});   // la pista anterior se apaga en 1 s
-    const mk=()=>{const e=new Audio(url);e.preload='auto';e._g=0;return e};
-    this._trk={name,els:[mk(),mk()],i:0,xf:-1,fi:T0?0:9,start:this.musicStarts[name]||0,first:resume&&this._pos[name]!=null?this._pos[name]:null};   // fi: progreso del fundido de entrada
+    const mk=(pre)=>{const e=new Audio();e.preload=pre;e.src=url;e._g=0;return e};
+    this._trk={name,els:[mk('auto'),mk('none')],i:0,xf:-1,fi:T0?0:9,start:this.musicStarts[name]||0,first:resume&&this._pos[name]!=null?this._pos[name]:null};   // fi: progreso del fundido de entrada
     if(!this._iv)this._iv=setInterval(()=>this._tick(),60);
     this._tt=performance.now();
     this._playTrk(this._trk);
@@ -224,7 +224,7 @@ const AUDIO={
     T.els.forEach((e,k)=>{if(k===T.i||T.xf>=0)this._go(e,T)});
   },
   _go(e,T){
-    if(e.readyState<1){if(!e._w){e._w=1;e.addEventListener('loadedmetadata',()=>{e._w=0;if(this._trk===T)this._playTrk(T)},{once:true})}return}
+    if(e.readyState<1){if(e.preload==='none'){e.preload='auto';e.load()}if(!e._w){e._w=1;e.addEventListener('loadedmetadata',()=>{e._w=0;if(this._trk===T)this._playTrk(T)},{once:true})}return}
     if(!e._started){e._started=1;let p=T.start;if(T.first!=null&&e===T.els[0]&&!e._f){e._f=1;p=T.first}try{e.currentTime=p}catch(x){}}
     e.playbackRate=1+.06*this._int;this._mv(e);
     const p=e.play();if(p&&p.catch)p.catch(()=>this._unlock());

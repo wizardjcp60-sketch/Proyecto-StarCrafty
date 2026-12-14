@@ -122,10 +122,18 @@ var ONLINE=(function(){
  const needNick=()=>{if(myNick())return false;say('Escribe tu nickname antes de continuar.');try{$$('#onn').focus()}catch(e){}return true};
  const showReady=on=>{const b=$$('#onr');if(b){b.hidden=!on;b.disabled=false;b.textContent='Estoy listo'}};
  const btns=on=>{['#onh','#onj','#onc'].forEach(s=>{const e=$$(s);if(e)e.disabled=!on})};
- function lib(){if(typeof Peer=='undefined'){say('No se pudo cargar PeerJS (\u00bfsin internet?).');return false}return true}
+ let cargando=false;
+ function lib(seguir){   // PeerJS se descarga solo la primera vez que se juega online
+  if(typeof Peer!='undefined')return true;
+  if(cargando)return false;
+  cargando=true;say('Cargando el modo online\u2026');
+  const s=document.createElement('script');s.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';s.crossOrigin='anonymous';
+  s.onload=()=>{cargando=false;say('');const p=$$('#onp');if(p&&!p.hidden)seguir()};
+  s.onerror=()=>{cargando=false;s.remove();say('No se pudo cargar PeerJS (\u00bfsin internet?).')};
+  document.head.appendChild(s);return false}
 
  function create(tries){
-  if(!lib())return;if(needNick())return;try{localStorage.setItem('coliseo.nick',myNick())}catch(e){}btns(false);
+  if(needNick())return;if(!lib(()=>create(tries)))return;try{localStorage.setItem('coliseo.nick',myNick())}catch(e){}btns(false);
   const code=Array.from({length:4},()=>ALPHA[nat()*ALPHA.length|0]).join('');
   host=true;setMode('host');peer=new Peer(PREFIX+code);
   peer.on('open',()=>say('Tu c\u00f3digo: '+code+'  \u2014  p\u00edsaselo a tu rival y espera.'));
@@ -136,7 +144,7 @@ var ONLINE=(function(){
   });
  }
  function join(){
-  if(!lib())return;if(needNick())return;try{localStorage.setItem('coliseo.nick',myNick())}catch(e){}
+  if(needNick())return;if(!lib(join))return;try{localStorage.setItem('coliseo.nick',myNick())}catch(e){}
   const code=($$('#onc').value||'').trim().toUpperCase();
   if(code.length!=4){say('Escribe el c\u00f3digo de 4 letras.');return}
   btns(false);host=false;say('Conectando\u2026');
