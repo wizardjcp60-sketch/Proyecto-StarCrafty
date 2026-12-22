@@ -16,6 +16,18 @@ CONTROLES
 - Pausa: botón «⏸ Pausa» (también en los mandos táctiles) o tecla Esc / P. Abre el menú
   de pausa con Continuar, Cómo jugar, Reiniciar partida y Menú principal.
 
+MÓVIL (ANDROID / IPHONE)
+- Al tocar la pantalla se activan los mandos táctiles: joystick a la izquierda y cuatro
+  botones circulares a la derecha (amanecer, lluvia, flecha perforante y dash), con
+  «⏸ Pausa» en una barra ancha debajo y botón de pantalla completa.
+- La info se organiza en 2×2 a cada lado del escenario; la barra de ajustes queda en una
+  sola fila (volúmenes y sonido) y se ocultan los botones de prueba y administración.
+- En vertical el juego y la portada se centran y ocupan la pantalla sin apilarse ni
+  solaparse; en horizontal el HUD pasa a 4 columnas y los mandos se adaptan a la altura.
+- Se respetan los márgenes seguros (notch / barra inferior) de iPhone y Android.
+- Tamaños de los mandos: variables --btn-mando y --joy-mando al principio de la sección
+  táctil del CSS.
+
 REGLAS
 - Cae un escudo cada 10 a 16 s (el primero a los 5-9 s de cada oleada). Tarda 1.1 s en
   aterrizar y dura 8 s en el suelo. Al recogerlo tienes escudo al 100 %:
@@ -250,3 +262,7 @@ CAMBIOS
   trueno, coro en tensión y lamento ascendente, y después Re menor frigio con coro
   sombrío, pedal de órgano, campana, cuerdas galopando, redoble y canto que sube un
   semitono en cada ciclo (const FURIA_CAIDO_AC, const ARIA_CAIDO, function caidoFuria).
+- 22/12/2026: interfaz adaptada a Android y Apple (móvil y tablet, vertical y horizontal):
+  HUD 2×2, escenario centrado, barra de sonido en una fila, botones de prueba ocultos,
+  mandos táctiles escalados sin solapes, pausa en barra ancha, portada a pantalla
+  completa, márgenes seguros y joystick proporcional a su tamaño.
