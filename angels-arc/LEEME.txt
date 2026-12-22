@@ -220,3 +220,4 @@ CAMBIOS
 - 22/12/2026: Belsebú pelea en una arena nueva (const trono), sin lava alrededor. El
   movimiento se limita al suelo de la arena (const ARENA).
 - 22/12/2026: efectos de muerte propios para cada jefe (functions empezarFinal y dibujarFinal).
+- 22/12/2026: botón "Probar muerte" bajo el juego (function probarMuerte). Se oculta con ADMIN=false.

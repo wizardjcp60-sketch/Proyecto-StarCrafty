@@ -277,6 +277,7 @@ const MEJORAS=[
 let j,enemigos,balas,cosas,oleada,tiempo,spawn,pausa,reloj,teclas={},toque=null;
 
 function reiniciar(){
+  caeEn=0;
   j={x:450,y:300,hp:100,max:100,dano:10,cadencia:0.7,vel:220,armas:1,mat:0,hada:hadaPrueba,luz:0};
   oleada=0;siguiente();
 }
@@ -997,6 +998,7 @@ function moverJuego(dt){
   }
   if(enDash){j.hp=Math.max(j.hp,vidaPrevia);j.herido=0;} // la luz protege
   const jefe=enemigos.find(e=>e.jefe);if(jefe)tiempo=5.5;else tiempo-=dt;
+  moverPrueba(dt);
   if(despedida)despedida.t+=dt;
   if(finalJefe)finalJefe.t+=dt;
   if(j.hp<=0)empezarMuerte();
@@ -1945,10 +1947,19 @@ function barraJefe(){
 }
 // Admin: salta a un jefe con mejoras acordes a esa oleada
 function probarJefe(n){
-  reiniciar();
+  reiniciar();caeEn=0;
   const p={3:[15,0.7,100,1],6:[20,0.51,150,1],10:[25,0.43,175,2],13:[30,0.4,200,3]}[n];
   [j.dano,j.cadencia,j.max]=p;j.hada=hadaPrueba||p[3]-1;j.hp=j.max;
   oleada=n-1;siguiente();
+}
+// Probar muertes: entra el jefe y cae solo, sin tener que pelear
+let caeEn=0;
+function probarMuerte(n){probarJefe(n);j.intro=0;caeEn=2.8;}
+function moverPrueba(dt){
+  if(caeEn>0&&(caeEn-=dt)<=0)for(const e of enemigos)if(e.jefe)e.hp=0;
+}
+function menuMuertes(){
+  menu('💥 Probar muerte de jefes',[...Object.entries(JEFES).map(([n,d])=>[d.nombre,true,()=>probarMuerte(+n)]),['Volver al menú',true,inicio]]);
 }
 function menuAdmin(){
   menu('🛠️ Admin: probar jefes',[...Object.entries(JEFES).map(([n,d])=>[`Oleada ${n}: ${d.nombre}`,true,()=>probarJefe(+n)]),['Volver al menú',true,inicio]]);
@@ -1974,6 +1985,9 @@ function menuAdmin(){
   document.getElementById('controles').appendChild(b);
 }
 if(ADMIN){
+  const m=document.createElement('button');m.textContent='💥 Probar muerte';
+  m.onclick=()=>{activarAudio();m.blur();caeEn=0;menuMuertes();};
+  document.getElementById('controles').appendChild(m);
   const b=document.createElement('button');b.textContent='🛠️ Admin';
   b.onclick=()=>{activarAudio();b.blur();menuAdmin();};
   document.getElementById('controles').appendChild(b);
