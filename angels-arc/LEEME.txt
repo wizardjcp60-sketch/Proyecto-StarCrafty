@@ -219,3 +219,4 @@ CAMBIOS
   ángel; caen en el sitio más despejado y su haz de luz es más suave.
 - 22/12/2026: Belsebú pelea en una arena nueva (const trono), sin lava alrededor. El
   movimiento se limita al suelo de la arena (const ARENA).
+- 22/12/2026: efectos de muerte propios para cada jefe (functions empezarFinal y dibujarFinal).
