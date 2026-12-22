@@ -13,6 +13,8 @@ CONTROLES
 - Flecha del Amanecer (ataque final): tecla Q o su botón, con la barra de luz llena.
 - Dash de luz: Shift o su botón. Impulso invulnerable, 2.5 s de recarga.
 - Botón Sonido (silencia todo) y barras Música y Efectos.
+- Pausa: botón «⏸ Pausa» (también en los mandos táctiles) o tecla Esc / P. Abre el menú
+  de pausa con Continuar, Cómo jugar, Reiniciar partida y Menú principal.
 
 REGLAS
 - Cae un escudo cada 10 a 16 s (el primero a los 5-9 s de cada oleada). Tarda 1.1 s en
@@ -39,11 +41,24 @@ DÓNDE CAMBIAR COSAS (todo está en index.html, busca estos nombres)
 - const AMANECER ...... carga, tiempos y daño del ataque final
 - const RECARGA ....... recarga de la flecha perforante
 - const HADA .......... precios, cadencia y daño de la hadita por fase
-- const INTRO ......... duración del cartel de entrada
+- const INTRO ......... duración del cartel de entrada de cada oleada
+- const PRESENTACION .. duración del fundido y del destello de la entrada del juego
 - const LLUVIA ........ recarga, radio y daño de la lluvia de flechas
 - const ESCUDO ........ frecuencia, caída, espera en el suelo y aguante del escudo
 - const SONIDOS ....... efectos (se generan por código, no hay archivos de audio)
+- function caidoFuria .. música de la segunda fase del Ángel Caído (acordes y canto)
 - function fondo ....... escenarios: nubes, piedra gris, santuario e infierno
+
+PRESENTACIÓN DE ENTRADA
+Al abrir el juego aparece una pantalla de título animada antes de la oleada 1:
+- Escena celestial sobre el fondo de nubes, con rayos de luz, estrellas, arco dorado,
+  plumas, el ángel flotando y diablillos en las sombras (function dibujarPortada).
+- Título "ANGEL’S ARC", lema, historia breve y botones: Jugar, Apuntado y Cómo jugar
+  (bloque #portada en el HTML y estilos al final de <style>).
+- Al pulsar Jugar (o ENTER) suena una fanfarria, la pantalla se funde a luz y
+  comienza la oleada 1 con su cartel de entrada (function comenzar, const PRESENTACION).
+- Para cambiar textos, busca "portada-eyebrow", "portada-titulo", "portada-sub" y
+  "portada-historia" en el HTML; para ajustar los tiempos, const PRESENTACION.
 
 DIBUJOS
 - function angel ...... personaje (frente, lado, espalda, disparo, caída)
@@ -223,3 +238,15 @@ CAMBIOS
 - 22/12/2026: botón "Probar muerte" bajo el juego (function probarMuerte). Se oculta con ADMIN=false.
 - 22/12/2026: joystick y botones grandes en pantallas táctiles (function modoTactil), con
   botón de pantalla completa donde el navegador lo permite.
+- 22/12/2026: presentación de entrada del juego: pantalla de título animada con escena
+  celestial, fanfarria y transición de luz a la oleada 1 (#portada, function dibujarPortada).
+- 22/12/2026: botón de pausa (y teclas Esc / P) con menú para continuar, ver cómo jugar,
+  reiniciar o volver al menú principal (#pausa, functions menuPausa y reanudar).
+- 22/12/2026: corregido el fallo que dejaba plumas violetas congeladas en la esquina
+  izquierda al morir: había dos funciones soltarPlumas y la del Ángel Caído sobrescribía
+  a la de la muerte (ahora soltarPlumasMuerte). También se limpian las plumas y
+  proyectiles en curso al empezar la muerte (function empezarMuerte).
+- 22/12/2026: música propia para la segunda fase (FURIA) del Ángel Caído: transición con
+  trueno, coro en tensión y lamento ascendente, y después Re menor frigio con coro
+  sombrío, pedal de órgano, campana, cuerdas galopando, redoble y canto que sube un
+  semitono en cada ciclo (const FURIA_CAIDO_AC, const ARIA_CAIDO, function caidoFuria).
