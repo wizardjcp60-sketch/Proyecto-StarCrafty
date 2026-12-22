@@ -34,7 +34,7 @@ REGLAS
   absorbe 30 de daño antes de tocar tu vida y se agota solo con golpes. Otro escudo lo
   rellena; se pierde al terminar la oleada.
 - Cada oleada abre con un cartel (OLEADA N, ¡COMIENZA!) de 2.4 s; nadie se mueve ni ataca.
-- 13 oleadas de 25 segundos; la 10 es la Sirena y la 13 Belsebú, el jefe final. Sobrevivir a todas es ganar.
+- 13 oleadas de 25 segundos; la 10 es la Sirena y la 13 Abadón, Rey de la Ruina, el jefe final. Sobrevivir a todas es ganar.
 - Cada enemigo eliminado suelta una estrellita dorada (vale 2).
 - Entre oleadas, la tienda ofrece 3 mejoras al azar.
 - Tocar un enemigo quita 20 de vida por segundo.
@@ -44,10 +44,24 @@ REGLAS
   (hasta la mitad): Ágil desde la 2 (salta y da un tajo), Mago desde la 4 (orbes; 3 desde
   la 7) y Tanque desde la 5 (sello rojo y golpe de área).
 
+NIVELES DE DIFICULTAD
+Se eligen en la portada (botón «Dificultad») o desde la pausa; cambiarla en
+partida reinicia la oleada 1. Los ajustes de vida se aplican a todos los enemigos,
+incluidos jefes, refuerzos y criaturas invocadas; la velocidad afecta a los enemigos
+normales, refuerzos e invocaciones. Los materiales se acumulan en estrellas enteras.
+- Fácil: vida inicial 125; daño recibido ×0,7; vida enemiga ×0,85; velocidad ×0,9;
+  aparición ×1,15 (más espaciada); escudo ×0,9 (más seguido); materiales ×1,1.
+- Normal: vida 100; daño recibido ×1; vida enemiga ×1; velocidad ×1; aparición ×1;
+  escudo ×1; materiales ×1. Es el equilibrio original.
+- Difícil: vida 100; daño recibido ×1,18; vida enemiga ×1,12; velocidad ×1,04;
+  aparición ×0,93 (más seguida); escudo ×1,08 (más espaciado); materiales ×1.
+
 DÓNDE CAMBIAR COSAS (todo está en index.html, busca estos nombres)
 - const OLEADAS ....... cantidad de oleadas
 - tiempo=25 ........... duración de cada oleada
 - const MEJORAS ....... tienda: nombre, precio y efecto
+- const DIFICULTADES ... niveles Fácil/Normal/Difícil: vida, daño recibido, vida y
+  velocidad enemiga, aparición, escudos y materiales
 - function reiniciar .. vida, daño, cadencia y velocidad iniciales
 - spawn<=0 ............ aparición, vida y velocidad de enemigos
 - const AMANECER ...... carga, tiempos y daño del ataque final
@@ -80,7 +94,8 @@ Para cambiarlas hay que sustituir ese texto y respetar el tamaño de cada cuadro
 ángel 100x90, diablillo 100x85.
 
 ESTADO
-Falta probarlo a fondo jugando y ajustar la dificultad.
+Dificultades revisadas y ajustadas con simulación automática (22/12/2026).
+Sigue pendiente una prueba a fondo jugando con personas.
 
 IDEAS PENDIENTES
 Luz sanadora, onda celestial, plumas guardianas, flecha de hielo y juicio divino.
@@ -129,7 +144,7 @@ HISTORIAL DE MEJORAS
 - Entrada desde el cielo, transformación, estelas, aura, plumas, carga de energía y muerte en plumas.
 12. Dash de luz (const DASH)
 - Shift o botón Dash: impulso invulnerable con destello, anillo y estela dorada. Recarga 2.5 s.
-12b. Belsebú, jefe final (función moverBelsebu, hp 6500)
+12b. Abadón, Rey de la Ruina, jefe final (función moverBelsebu, hp 6500)
 - Entrada con título, arena oscurecida, brasas y música propia.
 - Fase 1: orbes y golpe devastador. Fase 2: ataque aéreo, pilares y diablillos. Fase 3: cataclismo en espiral.
 13. Arena infernal
@@ -137,7 +152,7 @@ HISTORIAL DE MEJORAS
 
 CAMBIOS
 - 21/12/2026: fondos por oleada: nubes (normales), piedras grises (Gárgola),
-  santuario violeta, carmesí en furia (Ángel Caído) e infierno (Belsebú).
+  santuario violeta, carmesí en furia (Ángel Caído) e infierno (Abadón).
   Se ven en function fondo, dentro de index.html.
 - 21/12/2026: versión publicada para probarlo desde el navegador.
 - 21/12/2026: el fondo de las oleadas normales ahora tiene piso de piedra clara,
@@ -211,7 +226,7 @@ CAMBIOS
 - 22/12/2026: ataque final Flecha del Amanecer. Se carga con 6000 de daño hecho; el juego
   se detiene mientras el ángel abre alas de luz y lanza un rayo; amanece, borra proyectiles,
   elimina a los enemigos comunes y quita a un jefe hasta 15 % de su vida (no sirve contra la
-  Gárgola en piedra). Si remata a Belsebú, el infierno se vuelve cielo. Botón "Probar
+  Gárgola en piedra). Si remata a Abadón, el infierno se vuelve cielo. Botón "Probar
   amanecer". Ver functions lanzarAmanecer, moverAmanecer, amanecerFondo y amanecerFrente.
 - 22/12/2026: la Flecha del Amanecer ya no lanza flecha ni rayo: el ángel junta luz y estalla
   en una explosión que alcanza toda la arena (ya no hace falta apuntar). Mismo daño y carga.
@@ -266,3 +281,18 @@ CAMBIOS
   HUD 2×2, escenario centrado, barra de sonido en una fila, botones de prueba ocultos,
   mandos táctiles escalados sin solapes, pausa en barra ancha, portada a pantalla
   completa, márgenes seguros y joystick proporcional a su tamaño.
+- 22/12/2026: el jefe final pasa a llamarse «Abadón, Rey de la Ruina» (antes Belsebú,
+  El Señor de la Caída): nombre, subtítulo, frases de entrada y derrota, portada,
+  documentación y comentarios. Los identificadores internos se mantienen por compatibilidad.
+- 22/12/2026: revisados y ajustados los niveles de dificultad tras simular partidas
+  completas. Fácil: vida 125 (antes 140), daño recibido ×0,7 (antes ×0,65), vida
+  enemiga ×0,85 (antes ×0,8), velocidad ×0,9 (antes ×0,85), aparición ×1,15 (antes
+  ×1,25), escudo ×0,9 (antes ×0,8) y materiales ×1,1 (antes ×1,25). Normal: sin
+  cambios. Difícil: vida 100 (antes 80), daño recibido ×1,18 (antes ×1,4), vida
+  enemiga ×1,12 (antes ×1,3), velocidad ×1,04 (antes ×1,12), aparición ×0,93 (antes
+  ×0,78), escudo ×1,08 (antes ×1,25) y materiales ×1 (antes ×0,85). Ahora las
+  mini gárgolas y los diablillos que invoca Abadón también escalan con el nivel.
+  Los materiales se acumulan en enteros (function sumarMateriales, j.matPend) y ya
+  no aparecen decimales en el marcador ni en la tienda.
+- 22/12/2026: nuevo fondo para la Gárgola (arena de piedra con antorchas).
+- 22/12/2026: candeleros de la Gárgola con colisión (chocarCandeleros) y fuego animado (fuegoCandeleros).
