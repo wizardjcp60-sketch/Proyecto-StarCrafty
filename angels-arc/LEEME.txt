@@ -1,0 +1,219 @@
+ANGEL’S ARC
+Juego de supervivencia por oleadas (un jugador).
+
+CÓMO ABRIRLO
+Descomprime el .zip y abre index.html en un navegador. No hay que instalar nada.
+
+CONTROLES
+- Moverse: WASD, teclas de flecha o arrastrar con el dedo/mouse.
+- Disparo normal: automático. En el menú o la tienda eliges asistido (enemigo más cercano) o manual (hacia el mouse).
+- Flecha perforante: barra espaciadora o su botón. Atraviesa enemigos, triple daño, 6 s de recarga.
+- Lluvia de flechas: tecla E o su botón. 4 descargas en una zona (en manual, en la mira;
+  en asistido, sobre el grupo más grande). Cada una hace 1.5 veces tu daño. 15 s de recarga.
+- Flecha del Amanecer (ataque final): tecla Q o su botón, con la barra de luz llena.
+- Dash de luz: Shift o su botón. Impulso invulnerable, 2.5 s de recarga.
+- Botón Sonido (silencia todo) y barras Música y Efectos.
+
+REGLAS
+- Cae un escudo cada 10 a 16 s (el primero a los 5-9 s de cada oleada). Tarda 1.1 s en
+  aterrizar y dura 8 s en el suelo. Al recogerlo tienes escudo al 100 %:
+  absorbe 30 de daño antes de tocar tu vida y se agota solo con golpes. Otro escudo lo
+  rellena; se pierde al terminar la oleada.
+- Cada oleada abre con un cartel (OLEADA N, ¡COMIENZA!) de 2.4 s; nadie se mueve ni ataca.
+- 13 oleadas de 25 segundos; la 10 es la Sirena y la 13 Belsebú, el jefe final. Sobrevivir a todas es ganar.
+- Cada enemigo eliminado suelta una estrellita dorada (vale 2).
+- Entre oleadas, la tienda ofrece 3 mejoras al azar.
+- Tocar un enemigo quita 20 de vida por segundo.
+- Diablillos originales: normales, lanzafuegos desde la oleada 2 (brillo naranja, 12 por
+  bola cada 2.5 s) y grandes desde la 3.
+- Refuerzos (const CREEPS), mezclados con los originales, más frecuentes en cada oleada
+  (hasta la mitad): Ágil desde la 2 (salta y da un tajo), Mago desde la 4 (orbes; 3 desde
+  la 7) y Tanque desde la 5 (sello rojo y golpe de área).
+
+DÓNDE CAMBIAR COSAS (todo está en index.html, busca estos nombres)
+- const OLEADAS ....... cantidad de oleadas
+- tiempo=25 ........... duración de cada oleada
+- const MEJORAS ....... tienda: nombre, precio y efecto
+- function reiniciar .. vida, daño, cadencia y velocidad iniciales
+- spawn<=0 ............ aparición, vida y velocidad de enemigos
+- const AMANECER ...... carga, tiempos y daño del ataque final
+- const RECARGA ....... recarga de la flecha perforante
+- const HADA .......... precios, cadencia y daño de la hadita por fase
+- const INTRO ......... duración del cartel de entrada
+- const LLUVIA ........ recarga, radio y daño de la lluvia de flechas
+- const ESCUDO ........ frecuencia, caída, espera en el suelo y aguante del escudo
+- const SONIDOS ....... efectos (se generan por código, no hay archivos de audio)
+- function fondo ....... escenarios: nubes, piedra gris, santuario e infierno
+
+DIBUJOS
+- function angel ...... personaje (frente, lado, espalda, disparo, caída)
+- function diablo ..... enemigos (caminar, caer, atacar)
+Las imágenes van dentro de index.html como texto "data:image/png;base64,...".
+Para cambiarlas hay que sustituir ese texto y respetar el tamaño de cada cuadro:
+ángel 100x90, diablillo 100x85.
+
+ESTADO
+Falta probarlo a fondo jugando y ajustar la dificultad.
+
+IDEAS PENDIENTES
+Luz sanadora, onda celestial, plumas guardianas, flecha de hielo y juicio divino.
+
+HISTORIAL DE MEJORAS
+1. Gráficos
+- Sprites con bordes limpios, contorno uniforme, luces y sombras.
+- Diablos escalados con suavizado, sombras en el suelo y materiales como gemas.
+2. Interfaz
+- Marcador con oleada, tiempo, barra de vida y materiales.
+- Menús y tienda rediseñados, con iconos y precios.
+- El botón de la flecha muestra cómo se recarga.
+- Controles debajo del juego y menús a pantalla completa en el celular.
+3. Audio y controles
+- Música de fondo generada por código (const ACORDES), con volumen propio.
+- La flecha perforante pasa de la tecla 1 a la barra espaciadora.
+4. Apuntado
+- Nuevo selector asistido / manual con mira en pantalla.
+- En manual, las armas extra disparan en abanico. En pantallas táctiles se usa el asistido.
+5. Apuntado manual más ágil
+- En manual dispara el doble de rápido.
+- El ángel gira hacia la mira y una punta amarilla marca la dirección en 360 grados.
+- El mouse se sigue aunque salga del área de juego.
+6. Balance entre modos (const MANUAL)
+- Asistido: 10 de daño cada 0.70 s (14.3 por segundo).
+- Manual: 5.5 de daño cada 0.35 s (15.7 por segundo, 10 % más porque se puede fallar).
+- Las mejoras de la tienda se aplican igual a los dos. La flecha perforante no cambia.
+7. Jefes (const JEFES)
+- Oleada 3, La Gárgola: inmune mientras es piedra.
+- Oleada 6, El Ángel Caído: dispara flechas y esquiva con impulsos.
+- Oleada 13, Belcebú: abanicos, embestida y anillo de fuego con diablillos.
+- Las oleadas de jefe terminan al derrotarlo y dan 20 materiales.
+- Botón Admin para probarlos. Para ocultarlo: const ADMIN=false.
+8. Gárgola con sprites propios (función moverGargola)
+- Reposo en piedra (inmune), caminar, impacto y derrota animados.
+- Golpe cuerpo a cuerpo con onda (20), ataque aéreo sobre la zona marcada (24) y 3 proyectiles morados.
+9. Animaciones
+- Gárgola: respira, se encoge antes de golpear, se aplasta al caer, destella al recibir daño y suelta roca al despertar.
+- Partículas en impactos y muertes, sacudida de pantalla en los golpes fuertes.
+- Diablillos que trotan y aparecen creciendo; ángel flotante.
+10. Ángel Caído con sprites propios (función moverCaido)
+- Volar con impulso de esquiva, impacto y derrota animados.
+- Dos tandas de proyectiles (12), tajo con embestida (22) y ataque aéreo sobre el círculo marcado (26).
+11. Ángel Caído más difícil y animado (hp 1300)
+- Fase FURIA bajo 50 %: más rápido, combos de 3 tajos y 3 picados, anillos de plumas.
+- Entrada desde el cielo, transformación, estelas, aura, plumas, carga de energía y muerte en plumas.
+12. Dash de luz (const DASH)
+- Shift o botón Dash: impulso invulnerable con destello, anillo y estela dorada. Recarga 2.5 s.
+12b. Belsebú, jefe final (función moverBelsebu, hp 6500)
+- Entrada con título, arena oscurecida, brasas y música propia.
+- Fase 1: orbes y golpe devastador. Fase 2: ataque aéreo, pilares y diablillos. Fase 3: cataclismo en espiral.
+13. Arena infernal
+- Roca volcánica, grietas y charcos de lava que palpitan y ascuas que suben.
+
+CAMBIOS
+- 21/12/2026: fondos por oleada: nubes (normales), piedras grises (Gárgola),
+  santuario violeta, carmesí en furia (Ángel Caído) e infierno (Belsebú).
+  Se ven en function fondo, dentro de index.html.
+- 21/12/2026: versión publicada para probarlo desde el navegador.
+- 21/12/2026: el fondo de las oleadas normales ahora tiene piso de piedra clara,
+  con nubes solo en los bordes.
+- 21/12/2026: se quita la piedra del fondo normal; ahora el piso es de nubes compactas.
+- 21/12/2026: el piso de las oleadas normales pasa a nubes agrupadas estilo 8 bits.
+- 21/12/2026: el Ángel Caído usa la imagen de arena de nubes púrpuras pixeladas
+  (reemplaza el santuario violeta). Está dentro de index.html, const santuario.
+- 21/12/2026: las oleadas normales usan la imagen de arena de nubes pixeladas
+  (reemplaza las nubes dibujadas por código). Está en index.html, const suelo.
+- 21/12/2026: cada jefe tiene entrada propia (cartel y fanfarria) y música propia.
+  La Gárgola cae del cielo como estatua; la entrada del Ángel Caído dura más.
+  Temas en const TEMAS; carteles y fanfarrias en const ENTRADAS (index.html).
+- 21/12/2026: sprites de Belsebú retocados (sin motas sueltas, más contraste, contorno
+  oscuro, borde de luz y aura roja). Van dentro de index.html, en BELS.src.
+- 21/12/2026: efectos violetas del Ángel Caído: plumas con brillo y destellos, estela
+  en las plumas lanzadas, aura giratoria (roja en furia) y plumas cayendo en su arena.
+- 21/12/2026: corregido un error que congelaba el juego (el aura del Ángel Caído
+  se llamaba en el lugar equivocado).
+- 21/12/2026: Gárgola más difícil: vida 700 (antes 220) y 2 fases. De piedra se cura
+  3% por segundo (en fase 2 hasta 60%) e invoca mini gárgolas. En fase 2 es más rápida,
+  cae dos veces, lanza 5 proyectiles y su golpe suelta un anillo. El disparo asistido
+  ya no apunta a enemigos inmunes. Ver function moverGargola e invocar.
+- 21/12/2026: corregido un fallo al entrar a un jefe antes de activarse el sonido.
+- 21/12/2026: en la entrada de cada jefe no se dispara (ni flecha perforante) y el jefe
+  dice dos frases. La entrada dura unos 6 s. Las frases están en const ENTRADAS (dice).
+- 21/12/2026: Belsebú lanza su primer ataque solo al terminar de hablar. Cada jefe dice
+  dos frases al ser vencido (const ENTRADAS, campo cae).
+- 21/12/2026: música de Belsebú tipo ópera (coro, soprano, timbales, platillos) que sube
+  en cada fase: fase 2 entra la soprano; fase 3 más rápida, un tono arriba y con metales.
+  Ver function opera.
+- 21/12/2026: escudos que caen del cielo y dan invulnerabilidad temporal, con burbuja
+  y aro que marca el tiempo restante. Ver const ESCUDO y function moverEscudos.
+- 22/12/2026: escudo rediseñado (dorado con estrella, alas y haz de luz). Activo: aro de
+  tiempo a los pies, tres escuditos en órbita y chispas a los lados, sin tapar al ángel.
+  Ver functions pintarEscudo, dibujarEscudos, aura y burbuja.
+- 22/12/2026: el escudo ya no da invulnerabilidad por tiempo; absorbe daño y muestra su
+  porcentaje bajo el ángel.
+- 22/12/2026: nueva habilidad, lluvia de flechas (const LLUVIA, function lanzarLluvia).
+- 22/12/2026: nuevo efecto de la lluvia de flechas: círculo mágico en el suelo,
+  flechas de luz con estela, impactos, ondas y temblor leve. Ver function dibujarLluvia.
+- 22/12/2026: el escudo pasa a ser plumas de luz (una por cada 25 %) con resplandor suave.
+  Aguanta 40 de daño (antes 60). Ver functions plumaLuz, dibujarEscudos, aura y burbuja.
+- 22/12/2026: vuelve el escudo dorado (se quitan las plumas) y ahora aguanta 30 de daño.
+- 22/12/2026: entrada en cada oleada (const INTRO, function dibujarIntro). En las de jefe
+  va antes de la entrada propia del jefe.
+- 22/12/2026: nuevos diablillos con sprites propios y habilidades (functions moverCreep y
+  dibujarCreep). Los sprites están en index.html, dentro de la línea que llena SPR.
+- 22/12/2026: corregido el recorte de los diablillos (sin huecos) y ahora salen de los
+  dibujos grandes de la hoja, con más resolución.
+- 22/12/2026: vuelven los diablillos originales; los tres nuevos quedan como refuerzo.
+  Los nuevos caminan con una sola pose, alzando un pie y luego el otro.
+- 22/12/2026: las oleadas de jefe (3, 6 y 10) llevan 💀 junto al número, en el marcador
+  y en el cartel de entrada.
+- 22/12/2026: ya no caen escudos durante los diálogos de los jefes (entrada y derrota).
+- 22/12/2026: hadita compañera (sustituye a "Un arma extra"). Fija en la tienda, 3 fases
+  (25, 30 y 40 materiales): 60 % de tu daño cada 1.2 s; 80 % cada 0.85 s; 100 % cada 0.7 s
+  con rayo que atraviesa. Botón "Probar hadita" bajo el juego para elegir la fase.
+- 22/12/2026: más efectos en la flecha perforante: estela de tres capas, espirales, chispas,
+  arco de choque, estallidos y temblor leve (functions dibujarPerforante y dibujarEstallidos).
+- 22/12/2026: flecha perforante mejorada: flecha más grande con punta incandescente, estela
+  en capas doradas con borde violeta, surco que queda en el aire con anillos y motas, e impactos con fogonazo y
+  tajo. No cambia el daño ni la recarga (dibujarPerforante y dibujarEstallidos).
+- 22/12/2026: actualizada la página privada del juego (claude.ai) con la flecha perforante nueva.
+- 22/12/2026: el surco de la flecha perforante dura menos (160 ms en vez de 450) y solo
+  cubre el último tramo detrás de la flecha.
+- 22/12/2026: el dinero que se recoge ahora son estrellitas doradas (antes gemas verdes), con
+  el icono ⭐ en el marcador y la tienda. Vale lo mismo. Ver function estrella.
+- 22/12/2026: efectos al caminar: nubecitas en los pies (cambian de color en cada arena de
+  jefe), destellos dorados y plumas que caen. Ver functions moverPasos y dibujarPasos.
+- 22/12/2026: ataque final Flecha del Amanecer. Se carga con 6000 de daño hecho; el juego
+  se detiene mientras el ángel abre alas de luz y lanza un rayo; amanece, borra proyectiles,
+  elimina a los enemigos comunes y quita a un jefe hasta 15 % de su vida (no sirve contra la
+  Gárgola en piedra). Si remata a Belsebú, el infierno se vuelve cielo. Botón "Probar
+  amanecer". Ver functions lanzarAmanecer, moverAmanecer, amanecerFondo y amanecerFrente.
+- 22/12/2026: la Flecha del Amanecer ya no lanza flecha ni rayo: el ángel junta luz y estalla
+  en una explosión que alcanza toda la arena (ya no hace falta apuntar). Mismo daño y carga.
+- 22/12/2026: la Flecha del Amanecer tiene sonido de ópera (coro, soprano, timbales, metales
+  y platillos) con el volumen de Efectos; la música de fondo calla mientras suena. Ver
+  function operaAmanecer.
+- 22/12/2026: oleada 11, jefa final Sirena, La Reina del Mar Profundo (hp 9000), en la arena
+  del fondo del mar, con dibujos propios, entrada, diálogos, música y derrota. Habilidades:
+  Tormenta Marina (tornados que persiguen y arrastran), Oleada Devastadora (ola con un hueco
+  para pasar), Tridente Acuático, Burbuja Mortal (te atrapa; las flechas la revientan y el
+  dash te libera) y, bajo 50 % de vida, FURIA con chorros bajo los pies. El dash atraviesa
+  todo. Ver function moverSirena. Admin permite saltar a ella.
+- 22/12/2026: la Sirena pasa a la oleada 10 (hp 4200) y Belsebú a la 11. Belsebú siempre es
+  el jefe final.
+- 22/12/2026: dos oleadas normales nuevas (11 y 12) en la arena de nubes, entre la Sirena y
+  Belsebú, que pasa a la 13.
+- 22/12/2026: sprites de la Sirena mejorados (restos de otros cuadros limpiados, huecos negros
+  rellenados en azul, más nitidez y contorno, impulso sin cuadros borrosos, burbujas
+  alrededor). Ver function dibujarSirena.
+- 22/12/2026: música épica propia para la Sirena (coro, arpa, tambores, metales y canto),
+  más rápida e intensa en FURIA. Ver function mar.
+- 22/12/2026: el tema de la Sirena tiene ahora una soprano lírica como voz principal (canto
+  ligado, vibrato y eco), con segunda voz en FURIA; el acompañamiento baja para dejarla
+  destacar. Ver function soprano.
+- 22/12/2026: nueva muerte del ángel (destello, ascenso soltando plumas, caída con impacto,
+  alma que sube, texto "HAS CAÍDO" y coro descendente). Ver function empezarMuerte.
+- 22/12/2026: el juego ahora se llama Angel’s Arc.
+- 22/12/2026: la segunda fase de la Sirena (FURIA) tiene tema propio: transición con golpe y
+  grito, medio tono arriba, más rápido, galope de tambores, coro a golpes y soprano más aguda.
+  Ver function marFuria.
+- 22/12/2026: los escudos se dibujan en el suelo, por detrás de enemigos, jefes, ataques y
+  ángel; caen en el sitio más despejado y su haz de luz es más suave.
