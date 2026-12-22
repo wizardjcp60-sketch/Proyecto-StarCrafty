@@ -217,3 +217,5 @@ CAMBIOS
   Ver function marFuria.
 - 22/12/2026: los escudos se dibujan en el suelo, por detrás de enemigos, jefes, ataques y
   ángel; caen en el sitio más despejado y su haz de luz es más suave.
+- 22/12/2026: Belsebú pelea en una arena nueva (const trono), sin lava alrededor. El
+  movimiento se limita al suelo de la arena (const ARENA).
