@@ -221,3 +221,5 @@ CAMBIOS
   movimiento se limita al suelo de la arena (const ARENA).
 - 22/12/2026: efectos de muerte propios para cada jefe (functions empezarFinal y dibujarFinal).
 - 22/12/2026: botón "Probar muerte" bajo el juego (function probarMuerte). Se oculta con ADMIN=false.
+- 22/12/2026: joystick y botones grandes en pantallas táctiles (function modoTactil), con
+  botón de pantalla completa donde el navegador lo permite.

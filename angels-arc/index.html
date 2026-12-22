@@ -26,6 +26,22 @@ button:disabled{opacity:.45;cursor:default}
 #tienda button{width:min(300px,100%);flex:none}
 @media(max-width:600px){#tienda{position:fixed;border-radius:0;z-index:5}.dato b{font-size:14px}}
 p{color:#aab4dc;font-size:13px}
+#mandos{display:none}
+body.tactil{padding-bottom:190px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.tactil #mandos{display:block}
+body.tactil:has(#tienda:not([hidden])) #mandos{display:none}
+body.tactil #tienda{position:fixed;border-radius:0;z-index:20}
+#joystick{position:fixed;z-index:10;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;background:#2b315299;border:3px solid #ffd76a99;touch-action:none}
+#perilla{position:absolute;left:37px;top:37px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#e0a925);box-shadow:0 3px 10px #0009;pointer-events:none}
+#acciones{position:fixed;z-index:10;right:calc(10px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:68px 68px;gap:8px}
+#acciones button{width:68px;height:68px;min-width:0;padding:2px;border-radius:50%;font-size:12px;opacity:.9;touch-action:none}
+#acciones button:disabled{opacity:.45}
+@media(orientation:landscape){
+  body.tactil{padding-bottom:8px}
+  body.tactil main{max-width:max(320px,min(900px,calc((100vh - 80px)*1.5),calc(100vw - 320px)))}
+  body.tactil main .dato{font-size:9px;padding:2px}
+  body.tactil main .dato b{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -46,6 +62,7 @@ p{color:#aab4dc;font-size:13px}
 </div>
 <p>Muévete con WASD, las teclas de flecha o arrastrando el dedo. Tu ángel dispara solo; elige en el menú apuntado asistido o manual.</p>
 </main>
+<div id="mandos"><div id="joystick" aria-label="Joystick"><div id="perilla"></div></div><div id="acciones"></div></div>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),info=document.getElementById('info'),tienda=document.getElementById('tienda');
 const OLEADAS=13;
@@ -1253,15 +1270,15 @@ function dibujar(){
   if(muerte)textoMuerte();
   const luz=Math.floor(j.luz/AMANECER.carga*100),lista=luz>=100;
   boton4.disabled=!lista;
-  boton4.textContent=lista?'🌅 ¡Amanecer listo! (Q)':`🌅 Amanecer ${luz}%`;
+  boton4.textContent=tactil?(lista?'🌅 ¡Ya!':`🌅 ${luz}%`):lista?'🌅 ¡Amanecer listo! (Q)':`🌅 Amanecer ${luz}%`;
   boton4.style.background=`linear-gradient(90deg,#a8531f ${luz}%,#2b3152 ${luz}%)`;
   boton4.style.boxShadow=lista?`0 0 ${12+Math.sin(performance.now()/150)*8}px #ffd92e`:'none';
   boton2.disabled=j.dcd>0;
-  boton2.textContent=j.dcd>0?`Dash ${Math.ceil(j.dcd)}`:'✨ Dash (Shift)';
+  boton2.textContent=j.dcd>0?`Dash ${Math.ceil(j.dcd)}`:tactil?'✨ Dash':'✨ Dash (Shift)';
   boton3.disabled=j.lcd>0;
-  boton3.textContent=j.lcd>0?`Lluvia ${Math.ceil(j.lcd)}`:'🏹 Lluvia de flechas (E)';
+  boton3.textContent=j.lcd>0?`Lluvia ${Math.ceil(j.lcd)}`:tactil?'🏹 Lluvia':'🏹 Lluvia de flechas (E)';
   boton1.disabled=j.cd>0;
-  boton1.textContent=j.cd>0?`Recargando ${Math.ceil(j.cd)}`:'Flecha perforante (Espacio)';
+  boton1.textContent=j.cd>0?(tactil?`${Math.ceil(j.cd)} s`:`Recargando ${Math.ceil(j.cd)}`):tactil?'➶ Flecha':'Flecha perforante (Espacio)';
   for(let i=1;i<j.armas;i++){const a=i*6.28/j.armas;bola(j.x+Math.cos(a)*48,j.y-18+Math.sin(a)*48,5,'#ffd92e');}
   const parte=Math.max(0,j.hp/j.max),color=parte>0.5?'#3ddc68':parte>0.25?'#ffb020':'#ff4d4d';
   const html=`<div class="dato">Oleada<b>${oleada}/${OLEADAS}${JEFES[oleada]?' 💀':''}</b></div><div class="dato">Tiempo<b>${JEFES[oleada]?'JEFE':Math.max(0,Math.ceil(tiempo))+' s'}</b></div><div class="dato">Vida<b>${Math.max(0,Math.ceil(j.hp))}/${j.max}</b><div class="barra"><i style="width:${parte*100}%;background:${color}"></i></div></div><div class="dato">Materiales<b>⭐ ${j.mat}</b></div>`;
@@ -1992,6 +2009,36 @@ if(ADMIN){
   b.onclick=()=>{activarAudio();b.blur();menuAdmin();};
   document.getElementById('controles').appendChild(b);
 }
+
+// Joystick y botones grandes para pantallas táctiles (celular y iPad)
+var tactil=false;
+function modoTactil(){
+  if(tactil)return;tactil=true;document.body.classList.add('tactil');
+  const caja=document.getElementById('acciones');
+  for(const id of ['amanecer','lluvia','habilidad','dash'])caja.appendChild(document.getElementById(id));
+  if(document.documentElement.requestFullscreen){
+    const b=document.createElement('button');b.textContent='⛶ Pantalla completa';
+    b.onclick=()=>{b.blur();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+    document.getElementById('controles').prepend(b);
+  }
+}
+{
+  const base=document.getElementById('joystick'),perilla=document.getElementById('perilla'),TOPE=44;
+  let dedo=null;
+  const mover=e=>{
+    const r=base.getBoundingClientRect();
+    let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
+    const d=Math.hypot(dx,dy);if(d>TOPE){dx*=TOPE/d;dy*=TOPE/d;}
+    perilla.style.transform=`translate(${dx}px,${dy}px)`;toque={x:0,y:0,dx,dy};
+  };
+  const soltar=e=>{if(e.pointerId!==dedo)return;dedo=null;toque=null;perilla.style.transform='';};
+  base.addEventListener('pointerdown',e=>{e.preventDefault();dedo=e.pointerId;base.setPointerCapture(dedo);mover(e);});
+  base.addEventListener('pointermove',e=>{if(e.pointerId===dedo)mover(e);});
+  for(const n of ['pointerup','pointercancel','lostpointercapture'])base.addEventListener(n,soltar);
+  document.getElementById('mandos').addEventListener('contextmenu',e=>e.preventDefault());
+}
+if(matchMedia('(pointer:coarse)').matches)modoTactil();
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')modoTactil();});
 
 inicio();requestAnimationFrame(bucle);
 </script>
