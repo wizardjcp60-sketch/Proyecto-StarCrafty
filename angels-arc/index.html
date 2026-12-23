@@ -94,9 +94,8 @@ body.tactil.mira-activa #acciones{bottom:calc(var(--joy-mando) + 24px + env(safe
   body.tactil.mira-activa #acciones button:last-child{grid-column:auto;width:var(--btn-mando);height:var(--btn-mando);max-height:var(--btn-mando);border-radius:50%;font-size:10px}
 }
 #codigo-admin{width:min(240px,100%);padding:10px;font-size:16px;text-align:center;border-radius:9px;border:2px solid #ffd76a;background:#232842;color:#fff;-webkit-user-select:text;user-select:text}
-body.tactil .txt-admin{display:none}
 #teclado-codigo{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(380px,100%);flex:none}
-body.tactil #tienda #teclado-codigo button{width:auto;min-width:0;height:38px;padding:0}
+#tienda #teclado-codigo button{width:auto;min-width:0;height:38px;padding:0}
 /* Mando: botón resaltado y, en pantallas táctiles, sin mandos en pantalla mientras se usa */
 button.mando-foco{outline:4px solid #fff;outline-offset:2px;border-color:#ffd76a}
 body.tactil.con-mando #mandos{display:none}
@@ -3494,18 +3493,16 @@ function marcarAdmin(){tienda.firstChild.classList.add('marca-admin');}
 function menuCodigo(){
   menu('🔒 Admin: escribe el código',[['Entrar',true,()=>{
     if(campo.value.trim()===CODIGO_ADMIN)menuAdmin();
-    else{aviso.textContent='Código incorrecto (ojo con las mayúsculas)';campo.value='';if(!tactil)campo.focus();}
+    else{aviso.textContent='Código incorrecto (ojo con las mayúsculas)';campo.value='';}
   }],['Volver',true,adminVolver]]);
   marcarAdmin();
   const campo=document.createElement('input'),aviso=document.createElement('p');
   campo.type='password';campo.id='codigo-admin';campo.placeholder='Código';campo.autocomplete='off';campo.spellcheck=false;
   campo.setAttribute('autocapitalize','characters');campo.setAttribute('aria-label','Código de admin');
-  campo.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')entrar.click();});
-  const entrar=tienda.querySelector('button');
   tienda.firstChild.after(campo,aviso);
-  // en celular no se abre el teclado del sistema: en pantalla completa descuadra el juego
-  if(tactil){campo.readOnly=true;campo.inputMode='none';aviso.after(tecladoCodigo(campo));}
-  else campo.focus();
+  // solo se escribe con las letras en pantalla (y así Android no abre su teclado, que descuadra)
+  campo.readOnly=true;campo.inputMode='none';campo.tabIndex=-1;
+  aviso.after(tecladoCodigo(campo));
 }
 function tecladoCodigo(campo){
   const caja=document.createElement('div');caja.id='teclado-codigo';
@@ -3515,6 +3512,7 @@ function tecladoCodigo(campo){
     b.onclick=()=>{campo.value=l==='⌫'?campo.value.slice(0,-1):(campo.value+l).slice(0,12);};
     caja.appendChild(b);
   }
+  caja.addEventListener('keydown',e=>e.preventDefault()); // ni Enter ni Espacio pulsan las letras
   return caja;
 }
 function menuAdmin(){
