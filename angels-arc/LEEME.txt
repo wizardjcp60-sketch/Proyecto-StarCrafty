@@ -451,3 +451,4 @@ CAMBIOS
 - 23/12/2026: Lunaria: la barra marca los cambios de fase (2/3 y 1/3) y su animación tiene más movimiento (poseLuna).
 - 23/12/2026: Lunaria: sprites sin manchas oscuras (cuadros cortados sustituidos) y efectos menos brillantes, con los tonos del escenario.
 - 23/12/2026: Lunaria: efectos de habilidades dibujados y animados (FX_LUNA) en lugar de imágenes fijas.
+- 23/12/2026: en Opciones se elige la resolución de dibujo: Normal (900×600), 720p (1080×720) o 1080p (1620×1080); se guarda.

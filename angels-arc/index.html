@@ -1843,15 +1843,24 @@ function estrella(x,y,fase){
 }
 // OPCIONES: límite de FPS y sacudida de pantalla (se guardan en este navegador)
 let limiteFps=0,temblor=true,lectura='normal',joyAsistido=false,turno=0; // 0 = sin límite (lo marca la pantalla)
-try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;if(o?.lectura==='lento'||o?.lectura==='rapido')lectura=o.lectura;if(o?.joyAsistido===true)joyAsistido=true;}catch{}
+// Resolución de dibujo. El juego sigue midiendo 900×600 (3:2): solo cambia cuántos píxeles se pintan.
+const RESOLUCIONES={normal:{nombre:'Normal (900×600)',alto:600},hd:{nombre:'720p (1080×720)',alto:720},fhd:{nombre:'1080p (1620×1080)',alto:1080}};
+let resolucion='normal';
+function aplicarResolucion(){
+  const alto=RESOLUCIONES[resolucion].alto,ancho=alto*1.5;
+  if(cv.width!==ancho||cv.height!==alto){cv.width=ancho;cv.height=alto;}
+}
+try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;if(o?.lectura==='lento'||o?.lectura==='rapido')lectura=o.lectura;if(o?.joyAsistido===true)joyAsistido=true;if(Object.hasOwn(RESOLUCIONES,o?.resolucion))resolucion=o.resolucion;}catch{}
+aplicarResolucion();
 // Velocidad de los diálogos de jefes (multiplica el paso del tiempo mientras hablan)
 const LECTURA={lento:{nombre:'Lenta',k:0.6},normal:{nombre:'Normal',k:1},rapido:{nombre:'Rápida',k:1.5}};
 const ritmoLectura=()=>LECTURA[lectura].k;
-const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor,lectura,joyAsistido}));}catch{}};
+const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor,lectura,joyAsistido,resolucion}));}catch{}};
 function menuOpciones(volver=inicio){
   const otra=()=>{guardarOpciones();menuOpciones(volver);};
   menu('Opciones',[
     ...(tactil?[[`🕹️ Joystick derecho en asistido: ${joyAsistido?'Sí':'No'}`,true,()=>{joyAsistido=!joyAsistido;otra();}]]:[]),
+    ...Object.entries(RESOLUCIONES).map(([k,v])=>[`${resolucion===k?'✅ ':''}🖥️ ${v.nombre}`,true,()=>{resolucion=k;aplicarResolucion();otra();}]),
     ...[30,60,120,0].map(n=>[`${limiteFps===n?'✅ ':''}${n?n+' FPS':'FPS sin límite'}`,true,()=>{limiteFps=n;turno=0;otra();}]),
     [`📳 Sacudida de pantalla: ${temblor?'Sí':'No'}`,true,()=>{temblor=!temblor;otra();}],
     [`💬 Lectura de jefes: ${LECTURA[lectura].nombre}`,true,()=>{const c=Object.keys(LECTURA);lectura=c[(c.indexOf(lectura)+1)%c.length];otra();}],
@@ -1860,6 +1869,7 @@ function menuOpciones(volver=inicio){
   ]);
 }
 function dibujar(){
+  ctx.setTransform(cv.width/900,0,0,cv.height/600,0,0); // todo se dibuja en coordenadas 900×600
   if(pantalla==='portada'||pantalla==='transicion'){dibujarPortada(portadaT);return;}
   fondo();
   dibujarPlumasNegras();
