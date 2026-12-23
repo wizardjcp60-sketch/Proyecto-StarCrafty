@@ -99,7 +99,10 @@ JEFES (const JEFES; la vida indicada es la de Normal)
 - Oleada 3: La Gárgola (700).
 - Oleada 6: El Ángel Caído (1300).
 - Oleada 10: Sirena, La Reina del Mar Profundo (4200).
-- Oleada 13: Lunaria, La Emperatriz de la Luna (6000).
+- Oleada 13: Lunaria, La Emperatriz de la Luna (6000). Ver const LUNA_DIF.
+  Fase 1: lluvia de lanzas, ráfagas, medialunas y sello.
+  Fase 2 (2/3, Eclipse): anillos con hueco, 3 rayos giratorios, sellos extra y lanzas sueltas.
+  Fase 3 (1/3, Luna Llena): 4 rayos giratorios, espiral triple y casi sin pausas.
 - Oleada 16: Nyxara, La Doncella del Vacío (13000). Ver moverNyxara y dibujarNyxara.
   Fase 1: ojos dirigidos, dianas que estallan, corona de ojos y púas del vacío.
   Fase 2 (50 %): cambia el escenario y la música; tajos, hileras de cristales, anillos de ojos
@@ -442,3 +445,9 @@ CAMBIOS
 - 23/12/2026: regalo de Solaria: icono de corona nueva y ahora lanza un meteorito de fuego cada 8 s.
 - 23/12/2026: regalo de Solaria: icono cambiado por la corona exacta enviada (solo se quitó el fondo negro); mantiene el meteorito de fuego cada 8 s.
 - 23/12/2026: el regalo de Solaria ahora se llama Corona Solar.
+- 23/12/2026: escenario de Lunaria animado: fuego azul, cataratas y cerezos (función fondoLunar).
+- 23/12/2026: Lunaria: nubes de fondo en movimiento, en dos capas, detrás del santuario (función cieloLunar).
+- 23/12/2026: Lunaria: música nueva, un tema por fase (Luna serena, Eclipse, Luna Llena) y golpe de entrada al cambiar de fase.
+- 23/12/2026: Lunaria: la barra marca los cambios de fase (2/3 y 1/3) y su animación tiene más movimiento (poseLuna).
+- 23/12/2026: Lunaria: sprites sin manchas oscuras (cuadros cortados sustituidos) y efectos menos brillantes, con los tonos del escenario.
+- 23/12/2026: Lunaria: efectos de habilidades dibujados y animados (FX_LUNA) en lugar de imágenes fijas.
