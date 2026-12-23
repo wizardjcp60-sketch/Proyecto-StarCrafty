@@ -132,7 +132,7 @@ Al abrir el juego aparece una pantalla de título animada antes de la oleada 1:
   "portada-historia" en el HTML; para ajustar los tiempos, const PRESENTACION.
 
 SKINS (const SKINS)
-- Original, Estelar y Sirena. Se eligen en la portada con el botón «Skin» y quedan guardadas.
+- Original, Estelar, Sirena y Luna de sangre (con destello de dash carmesí). Se eligen en la portada con el botón «Skin» y quedan guardadas.
 - Solo cambian el dibujo. Sus hojas usan cuadros de 100x90, igual que el original.
 
 DIBUJOS
