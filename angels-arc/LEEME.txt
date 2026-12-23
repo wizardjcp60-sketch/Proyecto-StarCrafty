@@ -378,3 +378,6 @@ CAMBIOS
   usan, se quitó el difuminado de bordes y hay efectos nuevos de ola, tridente, tornado,
   burbujas y chorros. Ver function dibujarMarea.
 - 22/12/2026: se quita «Continuar (oleada N)» de la portada y el guardado de partida; las olas de la Sirena ya no salen cortadas.
+- 22/12/2026: el nivel elegido se guarda; elegir el mismo no reinicia; el ritmo de aparición
+  distingue los niveles en todas las oleadas; los jefes van ×0,9 en Fácil y ×1,1 en Difícil.
+  Nuevo menú «Opciones»: 30/60/120 FPS o sin límite y sacudida de pantalla sí/no.

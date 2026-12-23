@@ -148,6 +148,7 @@ body.tactil .portada-pista{display:none}
         <button id="portada-dificultad">⚔️ Dificultad: Normal</button>
         <button id="portada-skin">👼 Skin: Original</button>
         <button id="portada-apuntado">🎯 Apuntado: asistido</button>
+        <button id="portada-opciones">⚙️ Opciones</button>
         <button id="portada-ayuda">? Cómo jugar</button>
       </div>
     </div>
@@ -548,11 +549,12 @@ let j,enemigos,balas,cosas,oleada,tiempo,spawn,pausa,reloj,teclas={},toque=null;
 // (spawn: menos = más seguido), espera entre escudos (escudo) y materiales (mat).
 // La vida y el daño también afectan a jefes, refuerzos y criaturas invocadas.
 const DIFICULTADES={
-  facil:{nombre:'Fácil',icono:'🕊️',vida:125,recibe:0.7,enemigos:0.85,vel:0.9,spawn:1.15,escudo:0.9,mat:1.1,desc:'Más vida, enemigos más débiles y escudos más frecuentes'},
-  normal:{nombre:'Normal',icono:'⚔️',vida:100,recibe:1,enemigos:1,vel:1,spawn:1,escudo:1,mat:1,desc:'El equilibrio original del juego'},
-  dificil:{nombre:'Difícil',icono:'🔥',vida:100,recibe:1.18,enemigos:1.12,vel:1.04,spawn:0.93,escudo:1.08,mat:1,desc:'Recibes más daño; enemigos más duros, rápidos y numerosos'}
+  facil:{nombre:'Fácil',icono:'🕊️',vida:125,recibe:0.7,enemigos:0.85,vel:0.9,spawn:1.15,escudo:0.9,mat:1.1,ritmo:0.9,desc:'Más vida, enemigos más débiles y escudos más frecuentes'},
+  normal:{nombre:'Normal',icono:'⚔️',vida:100,recibe:1,enemigos:1,vel:1,spawn:1,escudo:1,mat:1,ritmo:1,desc:'El equilibrio original del juego'},
+  dificil:{nombre:'Difícil',icono:'🔥',vida:100,recibe:1.18,enemigos:1.12,vel:1.04,spawn:0.93,escudo:1.08,mat:1,ritmo:1.1,desc:'Recibes más daño; enemigos más duros, rápidos y numerosos'}
 };
 let dificultad='normal';
+try{const g=localStorage.getItem('angelsArcDificultad');if(Object.hasOwn(DIFICULTADES,g))dificultad=g;}catch{}
 const difActual=()=>DIFICULTADES[dificultad];
 // Las estrellas pueden dar fracciones según el nivel: se guardan en j.matPend y
 // solo se suma a j.mat cuando se completa una estrella entera.
@@ -612,7 +614,8 @@ function mostrarDificultad(){portadaDificultad.textContent=textoDificultad();}
 function menuDificultad(volver=inicio){
   menu(`Dificultad · ${difActual().nombre}`,[
     ...Object.entries(DIFICULTADES).map(([k,d])=>[`${d.icono} ${d.nombre} — ${d.desc}`,true,()=>{
-      dificultad=k;mostrarDificultad();
+      if(k===dificultad){volver();return;} // elegir el mismo nivel no reinicia la partida
+      dificultad=k;mostrarDificultad();try{localStorage.setItem('angelsArcDificultad',k);}catch{}
       if(pantalla==='juego'){enPausa=false;reiniciar();actualizarBotonPausa();}
       else volver();
     }]),
@@ -1217,7 +1220,7 @@ function moverJuego(dt){
   spawn-=dt;
   if(spawn<=0&&!JEFES[oleada]){
     const d=difActual();
-    spawn=Math.max(0.35,(1.3-oleada*0.1)*d.spawn);
+    spawn=Math.max(0.35,1.3-oleada*0.1)*d.spawn; // el tope va antes del nivel, para que se note en oleadas altas
     const lado=Math.random()<0.5;
     const x=lado?(Math.random()<0.5?-20:920):Math.random()*900,y=lado?Math.random()*600:(Math.random()<0.5?-20:620);
     // Los nuevos son refuerzo: su proporción sube con la oleada
@@ -1296,7 +1299,7 @@ function moverJuego(dt){
   enemigos=enemigos.filter(e=>e.hp>0);
   for(const e of [...enemigos]){
     if(e.jefe){
-      moverJefe(e,dt);
+      moverJefe(e,dt*difActual().ritmo);
       if(e.estado!=='vuelo'&&Math.hypot(e.x-j.x,e.y-j.y)<e.r+14)herirJugador((e.estado==='carga'?60:20)*dt,0.25);
       continue;
     }
@@ -1618,11 +1621,23 @@ function estrella(x,y,fase){
   if(Math.sin(t*5+fase*7)>0.7)destello(5,-6,5,'#fff');
   ctx.restore();
 }
+// OPCIONES: límite de FPS y sacudida de pantalla (se guardan en este navegador)
+let limiteFps=0,temblor=true,turno=0; // 0 = sin límite (lo marca la pantalla)
+try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;}catch{}
+const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor}));}catch{}};
+function menuOpciones(volver=inicio){
+  const otra=()=>{guardarOpciones();menuOpciones(volver);};
+  menu('Opciones',[
+    ...[30,60,120,0].map(n=>[`${limiteFps===n?'✅ ':''}${n?n+' FPS':'FPS sin límite'}`,true,()=>{limiteFps=n;turno=0;otra();}]),
+    [`📳 Sacudida de pantalla: ${temblor?'Sí':'No'}`,true,()=>{temblor=!temblor;otra();}],
+    ['Volver',true,volver]
+  ]);
+}
 function dibujar(){
   if(pantalla==='portada'||pantalla==='transicion'){dibujarPortada(portadaT);return;}
   fondo();
   dibujarPlumasNegras();
-  ctx.save();if(sacudida>0&&!pausa)ctx.translate((Math.random()-0.5)*sacudida*30,(Math.random()-0.5)*sacudida*30);
+  ctx.save();if(temblor&&sacudida>0&&!pausa)ctx.translate((Math.random()-0.5)*sacudida*30,(Math.random()-0.5)*sacudida*30);
   for(const c of cosas)estrella(c.x,c.y+Math.sin(performance.now()/200+c.x)*2,c.x);
   ctx.imageSmoothingEnabled=false;
   oscurecer();
@@ -1749,6 +1764,10 @@ function comenzar(){
 if(matchMedia('(pointer:coarse)').matches)Object.defineProperty(ctx,'shadowBlur',{get:()=>0,set:()=>{}});
 let antes=0,hud='';
 function bucle(t){
+  if(limiteFps){ // se salta el cuadro si todavía no toca
+    if(t<turno-2){requestAnimationFrame(bucle);return;}
+    const paso=1000/limiteFps;turno+=paso;if(turno<t)turno=t+paso;
+  }
   const dt=Math.min((t-antes)/1000,0.05);antes=t;
   if(pantalla!=='juego')portadaT+=dt;
   if(pantalla==='transicion'&&(transT+=dt)>=PRESENTACION.titulo){
@@ -1785,6 +1804,7 @@ function menuPausa(){
   menu('Pausa',[
     ['▶ Continuar',true,reanudar],
     ['? Cómo jugar',true,()=>ayuda(menuPausa)],
+    ['⚙️ Opciones',true,()=>menuOpciones(menuPausa)],
     [`${difActual().icono} Dificultad: ${difActual().nombre}`,true,()=>menuDificultad(menuPausa)],
     ['↻ Reiniciar partida',true,()=>{enPausa=false;quitarAlas();reiniciar();actualizarBotonPausa();}],
     ['⌂ Menú principal',true,()=>{enPausa=false;inicio();}]
@@ -1803,6 +1823,7 @@ function alternarPausa(){
   }else if(tienda.hidden)menuPausa();
 }
 document.getElementById('empezar').addEventListener('click',comenzar);
+document.getElementById('portada-opciones').addEventListener('click',()=>{activarAudio();sonar('boton');menuOpciones();});
 document.getElementById('portada-ayuda').addEventListener('click',()=>{activarAudio();sonar('boton');ayuda();});
 portadaApuntado.addEventListener('click',()=>{activarAudio();sonar('boton');manual=!manual;mostrarApuntado();});
 portadaDificultad.addEventListener('click',()=>{activarAudio();sonar('boton');menuDificultad();});
