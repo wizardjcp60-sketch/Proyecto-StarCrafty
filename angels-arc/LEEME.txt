@@ -32,6 +32,7 @@ APUNTADO ASISTIDO EN ANDROID / IPHONE
 
 ADMIN (PC Y ANDROID)
 - Botón 🛠️ en la portada y bajo el juego. Código: ADMIN (en mayúsculas); se pide cada vez que entras.
+- En celular el código se escribe con un teclado dentro del juego (no se abre el de Android).
 - Reúne probar jefe, muerte de jefe, amanecer, equipo de prueba, inmortal y sin CD.
 - Al probar un jefe ya tienes los regalos (reliquias) de todos los jefes anteriores.
 - «Stats de mi partida»: la prueba usa la vida (actual y máxima), mejoras, hadita y reliquias
