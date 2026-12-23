@@ -67,7 +67,7 @@ RELIQUIAS (const RELIQUIAS; las suelta cada jefe y son pasivas)
 - Corona Lunar (Lunaria): una medialuna gira a tu alrededor y golpea.
 - Lazo de Nyxara (Nyxara): cada 15 s abre un agujero negro donde hay más enemigos, los atrae
   2 s y estalla (5 veces tu daño). Daña a los jefes pero no los mueve (const LAZO).
-- Alas del Alba (Abadón): +10 % de daño, vida, disparo y velocidad. Se pierden al reiniciar.
+- Alas del Alba (Abadón): +10 % de daño, vida, disparo y velocidad. Se conservan al jugar de nuevo; solo se quitan con «Reiniciar partida».
 - Mantén presionado el icono de una reliquia para ver su descripción.
 
 NIVELES DE DIFICULTAD
@@ -128,7 +128,7 @@ Dificultades revisadas y ajustadas con simulación automática (22/12/2026).
 Sigue pendiente una prueba a fondo jugando con personas.
 
 PENDIENTES DE CORREGIR (detectados al revisar el código el 22/12/2026)
-- Las Alas del Alba casi no se usan: salen en la última oleada y se borran al reiniciar.
+- Las Alas del Alba casi no se usan: salen en la última oleada y se conservan hasta «Reiniciar partida».
 - La aparición de enemigos llega a su tope en la oleada 10: las oleadas 11, 12, 14 y 15
   tienen el mismo ritmo en las tres dificultades.
 - El juego no se pausa ni suelta las teclas al cambiar de ventana.
@@ -371,3 +371,10 @@ CAMBIOS
 - 22/12/2026: nueva reliquia Lazo de Nyxara, con la imagen propia como icono.
 - 22/12/2026: Nyxara mucho más difícil: vida 13000 (antes 7500), ataques más densos, rápidos y
   con más daño, púas constantes en la fase 2 y furia final.
+- 22/12/2026: mejora visual de la Sirena (nado ondulante, poses alineadas y sin cortes rectos,
+  giro y respiración, carga antes de atacar, ondas en el agua, penumbra y resplandor sin
+  shadowBlur). No cambian daño ni tiempos. Ver poseSirena, pintarSirena y dibujarSirena.
+- 22/12/2026: Sirena: las poses de olas y tridente que salían cortadas (o1, o2, i1, i2) ya no se
+  usan, se quitó el difuminado de bordes y hay efectos nuevos de ola, tridente, tornado,
+  burbujas y chorros. Ver function dibujarMarea.
+- 22/12/2026: se quita «Continuar (oleada N)» de la portada y el guardado de partida; las olas de la Sirena ya no salen cortadas.
