@@ -82,6 +82,34 @@ body.tactil #acciones button:last-child{
   body.tactil #joystick{bottom:calc(8px + env(safe-area-inset-bottom))}
   body.tactil #acciones{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}
 }
+/* Mando: botón resaltado y, en pantallas táctiles, sin mandos en pantalla mientras se usa */
+button.mando-foco{outline:4px solid #fff;outline-offset:2px;border-color:#ffd76a}
+body.tactil.con-mando #mandos{display:none}
+body.tactil.con-mando{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+/* Pantalla completa en computadora: el escenario crece hasta llenar el alto */
+body.completa:not(.tactil){min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:8px;overflow:auto}
+body.completa:not(.tactil) main{width:100%;max-width:max(600px,calc((100vh - 185px)*1.5))}
+body.completa:not(.tactil) #controles{gap:6px}
+body.completa:not(.tactil) #controles button{padding:6px 9px;font-size:12px;min-width:0}
+body.completa:not(.tactil) #controles input[type=range]{width:90px}
+body.completa:not(.tactil) .solo-admin,body.completa:not(.tactil) main>p{display:none}
+/* Botones de tamaño fijo: el texto de recarga no puede mover la pantalla */
+#info{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+body:not(.tactil) :is(#dash,#habilidad,#lluvia,#amanecer,#pausa){min-width:0;height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;flex:none}
+body:not(.tactil) #dash{width:10.5em}
+body:not(.tactil) #habilidad{width:18em}
+body:not(.tactil) :is(#lluvia,#amanecer){width:16em}
+body:not(.tactil) #pausa{width:11em}
+body.completa:not(.tactil) :is(#dash,#habilidad,#lluvia,#amanecer,#pausa){height:34px}
+body.tactil #info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(orientation:landscape) and (max-height:560px){body.tactil #info{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.tactil #acciones{grid-auto-rows:max-content}
+body.tactil #acciones button{min-height:0;max-height:var(--btn-mando);overflow:hidden;line-height:1.15;flex:none}
+body.tactil #acciones button:last-child{max-height:44px}
+/* en el celular la página queda anclada: no se desplaza al mantener o arrastrar una habilidad */
+body.tactil{position:fixed;inset:0;overflow:auto;overscroll-behavior:none}
+@media(orientation:portrait){body.tactil{justify-content:safe center}}
+body.tactil canvas,body.tactil #mandos{touch-action:none}
 /* Presentación de entrada (pantalla de título) */
 #portada{position:absolute;inset:0;border-radius:14px;z-index:4;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2.5vw,24px);text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 34%,rgba(30,22,66,.24),rgba(8,7,22,.76) 70%,rgba(4,3,14,.92));transition:opacity .55s ease}
 #portada[hidden]{display:none}
@@ -153,7 +181,7 @@ body.tactil .portada-pista{display:none}
       </div>
     </div>
     <div class="portada-controles">
-      <span><b>WASD</b> mover</span><span><b>Espacio</b> flecha perforante</span><span><b>E</b> lluvia</span><span><b>Shift</b> dash</span><span><b>Q</b> amanecer</span>
+      <span><b>WASD</b> mover</span><span><b>Espacio</b> flecha perforante</span><span><b>E</b> lluvia</span><span><b>Shift</b> dash</span><span><b>Q</b> amanecer</span><span><b>F</b> pantalla completa</span><span><b>🎮</b> mando</span>
     </div>
     <div class="portada-pista">Pulsa ENTER para comenzar</div>
   </div>
@@ -542,7 +570,7 @@ const MEJORAS=[
   ['🔀 Flechas que rebotan: +1 rebote',18,j=>j.rebote=(j.rebote||0)+1,['rebote',2]],
   ['❄️ Flechas de hielo: frenan enemigos (no jefes)',14,j=>j.hielo=(j.hielo||0)+1,['hielo',2]]
 ];
-let j,enemigos,balas,cosas,oleada,tiempo,spawn,pausa,reloj,teclas={},toque=null;
+let j,enemigos,balas,cosas,oleada,tiempo,spawn,pausa,reloj,teclas={},toque=null,mando={dx:0,dy:0};
 
 // Niveles de dificultad. Cada uno ajusta: vida inicial (vida), daño que recibes
 // (recibe), vida de los enemigos (enemigos), su velocidad (vel), ritmo de aparición
@@ -573,11 +601,12 @@ function reiniciar(){
   oleada=0;siguiente();
 }
 function siguiente(){
-  muerte=null;
+  muerte=null;punteria=null;
   oleada++;tiempo=25;spawn=0;reloj=0;enemigos=[];balas=[];cosas=[];muertos=[];fuego=[];
   j.x=450;j.y=300;j.cd=0;j.dash=0;j.dcd=0;j.estela=[];j.hoyo=null;j.lazoCd=3;j.origen=null;efectos=[];cadaver=null;despedida=null;finalJefe=null;chispas=[];plumas=[];pilares=[];sacudida=0;escudos=[];proximoEscudo=(5+Math.random()*4)*difActual().escudo;j.escudo=0;j.toma=0;lluvia=null;j.lcd=0;j.intro=INTRO;estallidos=[];pasos=[];marea=[];j.atrapado=0;amanecer=null;j.cielo=0;j.hx=undefined;j.hfin=0;j.hcd=0;j.tiro=0;crearJefe();pausa=false;toque=null;tienda.hidden=true;
 }
 function menu(titulo,opciones){
+  punteria=null;
   pausa=true;portada.hidden=true;document.body.classList.remove('en-portada');tienda.hidden=false;tienda.innerHTML='<h2></h2>';
   tienda.firstChild.textContent=titulo;
   for(const [texto,activo,fn] of opciones){
@@ -605,7 +634,7 @@ let manual=false,raton=null;
 const conRaton=()=>manual&&raton;
 const portadaApuntado=document.getElementById('portada-apuntado');
 document.getElementById('portada-skin').onclick=e=>{cambiarSkin();e.target.blur();};
-function textoApuntado(){return manual?'🖱️ Apuntado: manual (mouse)':'🎯 Apuntado: asistido';}
+function textoApuntado(){return manual?'🖱️ Apuntado: manual (mouse / stick derecho)':'🎯 Apuntado: asistido';}
 function mostrarApuntado(){portadaApuntado.textContent=textoApuntado();}
 const opcionApuntado=redibujar=>[textoApuntado(),true,()=>{manual=!manual;mostrarApuntado();redibujar();}];
 const portadaDificultad=document.getElementById('portada-dificultad');
@@ -734,7 +763,7 @@ function perforante(){
   estallar(j.x+Math.cos(a)*24,j.y-6+Math.sin(a)*24,a);sacudida=Math.max(sacudida,0.2);chispear(j.x,j.y,'#fff3a0',14,240);
   activarAudio();sonar('especial');
 }
-boton1.addEventListener('pointerdown',perforante);
+boton1.addEventListener('pointerdown',e=>e.pointerType==='mouse'?perforante():iniciarToque('perforante',boton1,e));
 addEventListener('keydown',e=>{if(e.code==='Space'&&!pausa){e.preventDefault();if(!e.repeat)perforante();}});
 addEventListener('keyup',e=>{if(e.code==='Space'&&!pausa)e.preventDefault();});
 // Diablillos: 1 ágil (salta y da un tajo), 2 tanque (golpe de área), 3 mago (orbes)
@@ -936,7 +965,7 @@ function dibujarLluvia(){
   ctx.restore();
 }
 const boton3=document.getElementById('lluvia');
-boton3.addEventListener('pointerdown',lanzarLluvia);
+boton3.addEventListener('pointerdown',e=>e.pointerType==='mouse'?lanzarLluvia():iniciarToque('lluvia',boton3,e));
 addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat&&!pausa)lanzarLluvia();});
 // Dash de luz: impulso corto e invulnerable
 const DASH={duracion:0.18,velocidad:900,recarga:2.5};
@@ -945,6 +974,7 @@ function impulso(){
   let dx=!!(teclas.d||teclas.arrowright)-!!(teclas.a||teclas.arrowleft);
   let dy=!!(teclas.s||teclas.arrowdown)-!!(teclas.w||teclas.arrowup);
   if(toque&&Math.hypot(toque.dx,toque.dy)>8){dx=toque.dx;dy=toque.dy;}
+  if(mando.dx||mando.dy){dx=mando.dx;dy=mando.dy;}
   // quieto: hacia la mira, o hacia donde miras
   if(!dx&&!dy){if(conRaton()){dx=raton.x-j.x;dy=raton.y-j.y;}else dx=(j.mira??1)<0?-1:1;}
   const d=Math.hypot(dx,dy);j.ddx=dx/d;j.ddy=dy/d;
@@ -952,7 +982,7 @@ function impulso(){
   activarAudio();sonar('especial');
 }
 const boton2=document.getElementById('dash');
-boton2.addEventListener('pointerdown',impulso);
+boton2.addEventListener('pointerdown',e=>e.pointerType==='mouse'?impulso():iniciarToque('dash',boton2,e));
 addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat)impulso();});
 // Escudos que caen del cielo: recógelos para ser invulnerable unos segundos
 const ESCUDO={cada:[10,16],caida:1.1,espera:8,aguante:30}; // aguante: daño que absorbe al 100 %
@@ -1210,6 +1240,7 @@ function moverJuego(dt){
   let dx=!!(teclas.d||teclas.arrowright)-!!(teclas.a||teclas.arrowleft);
   let dy=!!(teclas.s||teclas.arrowdown)-!!(teclas.w||teclas.arrowup);
   if(toque&&Math.hypot(toque.dx,toque.dy)>8){dx=toque.dx;dy=toque.dy;}
+  if(mando.dx||mando.dy){dx=mando.dx;dy=mando.dy;}
   const d=Math.hypot(dx,dy);
   j.mx=Math.abs(dx)>=Math.abs(dy)*0.5?Math.sign(dx):0;j.my=Math.sign(dy);
   j.tiro=Math.max(0,(j.tiro||0)-dt);
@@ -1331,9 +1362,9 @@ function moverJuego(dt){
     if(j.hp>=vidaPrevia-0.01)j.herido=0;
   }
   if(enDash){j.hp=Math.max(j.hp,vidaPrevia);j.herido=0;} // la luz protege
-  const jefe=enemigos.find(e=>e.jefe);if(jefe)tiempo=5.5;else tiempo-=dt;
+  const jefe=enemigos.find(e=>e.jefe);if(jefe)tiempo=5.5;else tiempo-=dt*(despedida&&despedida.t<5.4?Math.min(1.2,ritmoLectura()):1); // en rápido deja ver la derrota
   moverPrueba(dt);
-  if(despedida)despedida.t+=dt;
+  if(despedida)despedida.t+=dt*ritmoLectura();
   if(finalJefe)finalJefe.t+=dt;
   if(j.hp<=0)empezarMuerte();
   else if(tiempo<=0){
@@ -1622,14 +1653,19 @@ function estrella(x,y,fase){
   ctx.restore();
 }
 // OPCIONES: límite de FPS y sacudida de pantalla (se guardan en este navegador)
-let limiteFps=0,temblor=true,turno=0; // 0 = sin límite (lo marca la pantalla)
-try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;}catch{}
-const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor}));}catch{}};
+let limiteFps=0,temblor=true,lectura='normal',turno=0; // 0 = sin límite (lo marca la pantalla)
+try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;if(o?.lectura==='lento'||o?.lectura==='rapido')lectura=o.lectura;}catch{}
+// Velocidad de los diálogos de jefes (multiplica el paso del tiempo mientras hablan)
+const LECTURA={lento:{nombre:'Lenta',k:0.6},normal:{nombre:'Normal',k:1},rapido:{nombre:'Rápida',k:1.5}};
+const ritmoLectura=()=>LECTURA[lectura].k;
+const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor,lectura}));}catch{}};
 function menuOpciones(volver=inicio){
   const otra=()=>{guardarOpciones();menuOpciones(volver);};
   menu('Opciones',[
     ...[30,60,120,0].map(n=>[`${limiteFps===n?'✅ ':''}${n?n+' FPS':'FPS sin límite'}`,true,()=>{limiteFps=n;turno=0;otra();}]),
     [`📳 Sacudida de pantalla: ${temblor?'Sí':'No'}`,true,()=>{temblor=!temblor;otra();}],
+    [`💬 Lectura de jefes: ${LECTURA[lectura].nombre}`,true,()=>{const c=Object.keys(LECTURA);lectura=c[(c.indexOf(lectura)+1)%c.length];otra();}],
+    ...(hayPantallaCompleta?[[`⛶ ${enCompleta()?'Salir de pantalla completa':'Pantalla completa'}`,true,()=>alternarCompleta().then(otra)]]:[]),
     ['Volver',true,volver]
   ]);
 }
@@ -1661,7 +1697,7 @@ function dibujar(){
   for(const f of fuego){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.a);if(f.bels||f.tajo||(f.pluma&&enemigos.some(e=>e.jefe==='belcebu'))){auraMar(-22,0,48,17,'255,60,40',0.7);auraMar(0,0,27,27,'255,40,80',0.85);}if(f.orbe)ctx.drawImage(SPR.orbe,-22,-16,40,34);else if(f.bels)cuadro(7,0,0,46,1,BELS);else if(f.tajo)cuadro(7,1,0,45,0.7,BELS);else if(f.onda)cuadro(7,1,0,28,0.55,CAIDO);else if(f.pluma){plumaLanzada();}else if(f.caido)cuadro(7,0,0,28,0.7,CAIDO);else if(f.morado)cuadro(7,0,0,25);else if(f.flecha)ctx.drawImage(tenido(FLECHA,'rgba(140,0,200,.7)'),-24,-7,48,14);else ctx.drawImage(BOLA,-28,-13,40,26);ctx.restore();}
   const bola=(x,y,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();};
   for(const b of balas){if(b.hada){const im=HD[b.perfora?'rayo':'luz'],w=b.perfora?54:24;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.dy,b.dx));ctx.drawImage(im,-w/2,-w*im.height/im.width/2,w,w*im.height/im.width);ctx.restore();continue;}if(b.perfora){dibujarPerforante(b);continue;}ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.dy,b.dx));if(b.perfora){ctx.scale(2.2,2.2);ctx.shadowColor='#fff3a0';ctx.shadowBlur=18;}ctx.drawImage(FLECHA,-24,-7,48,14);ctx.restore();}
-  ctx.imageSmoothingEnabled=false;amanecerFondo();luzDash();dibujarLluvia();ctx.save();ctx.translate(0,-alzaAmanecer());aura();dibujarAlas();angel();ctx.restore();dibujarHada();burbuja();burbujaTrampa();if(!congelado())barraVida();if(!(j.intro>0)){barraJefe();dibujarReliquia();titulo();}dibujarIntro();
+  ctx.imageSmoothingEnabled=false;amanecerFondo();luzDash();dibujarLluvia();ctx.save();ctx.translate(0,-alzaAmanecer());aura();dibujarAlas();angel();ctx.restore();dibujarHada();burbuja();burbujaTrampa();dibujarPunteria();if(!congelado())barraVida();if(!(j.intro>0)){barraJefe();dibujarReliquia();titulo();}dibujarIntro();
   cv.style.cursor=conRaton()&&!pausa?'none':'';
   if(conRaton()&&!pausa){
     const a=Math.atan2(raton.y-j.y,raton.x-j.x);
@@ -1777,6 +1813,7 @@ function bucle(t){
     reiniciar();
   }
   if(finalLuz>0)finalLuz=Math.max(0,finalLuz-dt);
+  leerMando(dt);
   if(!pausa){
     if(premio){if((premio.t-=dt)<=0)premio=null;}
     else if(congela>0)congela-=dt;
@@ -1792,7 +1829,7 @@ function inicio(){
   document.body.classList.add('en-portada');mostrarApuntado();mostrarDificultad();actualizarBotonPausa();
 }
 function ayuda(volver=inicio){
-  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Espacio lanza la flecha perforante y Shift hace un dash. Q lanza la Flecha del Amanecer cuando su barra está llena. Recoge materiales, compra mejoras y sobrevive 16 oleadas.',[['Volver',true,volver]]);
+  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Espacio lanza la flecha perforante y Shift hace un dash. Q lanza la Flecha del Amanecer cuando su barra está llena. Recoge materiales, compra mejoras y sobrevive 19 oleadas. Con mando: stick izquierdo o cruceta mueve, stick derecho apunta (manual), A dash, X flecha perforante, B lluvia, Y amanecer y Start pausa. Mantén A, X o B y dirige con el stick derecho; suelta para lanzar. En el celular, mantén el botón de la habilidad y arrastra. En los menús: cruceta elige, A acepta y B vuelve. F: pantalla completa.',[['Volver',true,volver]]);
 }
 let enPausa=false;
 function actualizarBotonPausa(){
@@ -1805,6 +1842,7 @@ function menuPausa(){
     ['▶ Continuar',true,reanudar],
     ['? Cómo jugar',true,()=>ayuda(menuPausa)],
     ['⚙️ Opciones',true,()=>menuOpciones(menuPausa)],
+    opcionApuntado(menuPausa),
     [`${difActual().icono} Dificultad: ${difActual().nombre}`,true,()=>menuDificultad(menuPausa)],
     ['↻ Reiniciar partida',true,()=>{enPausa=false;quitarAlas();reiniciar();actualizarBotonPausa();}],
     ['⌂ Menú principal',true,()=>{enPausa=false;inicio();}]
@@ -3046,6 +3084,7 @@ function crearJefe(){
 }
 const bolaJefe=(e,a,v=230,flecha=false)=>fuego.push({x:e.x,y:e.y,a,v,t:4,flecha});
 function moverJefe(e,dt){
+  if(e.estado==='entrada'&&e.t>=2)dt*=ritmoLectura(); // el cartel con el nombre no cambia, solo lo que dice
   if(e.jefe==='nyxara')moverNyxara(e,dt);else if(e.jefe==='lunaria')moverLunaria(e,dt);else if(e.jefe==='gargola')moverGargola(e,dt);else if(e.jefe==='sirena')moverSirena(e,dt);else if(e.jefe==='caido')moverCaido(e,dt);else moverBelsebu(e,dt);
 }
 const tintes={};
@@ -3338,18 +3377,179 @@ if(ADMIN){
   document.getElementById('controles').appendChild(b);
 }
 
+// PANTALLA COMPLETA (computadora y celular): botón, tecla F y menú Opciones
+const raizDoc=document.documentElement;
+const pedirCompleta=raizDoc.requestFullscreen||raizDoc.webkitRequestFullscreen;
+const hayPantallaCompleta=!!pedirCompleta;
+const enCompleta=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function alternarCompleta(){
+  try{
+    const r=enCompleta()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):pedirCompleta.call(raizDoc);
+    return Promise.resolve(r).catch(avisarCompleta);
+  }catch{avisarCompleta();return Promise.resolve();}
+}
+function avisarCompleta(){ // los navegadores no dejan activarla solo con el mando
+  if(usandoMando)avisoMando('Para pantalla completa usa el clic, el dedo o la tecla F');
+}
+let botonCompleta=null;
+if(hayPantallaCompleta){
+  botonCompleta=document.createElement('button');botonCompleta.textContent='⛶ Pantalla completa (F)';
+  botonCompleta.title='Pantalla completa';botonCompleta.setAttribute('aria-label','Pantalla completa');
+  botonCompleta.onclick=()=>{botonCompleta.blur();alternarCompleta();};
+  document.getElementById('controles').appendChild(botonCompleta);
+}
+for(const n of ['fullscreenchange','webkitfullscreenchange'])addEventListener(n,()=>document.body.classList.toggle('completa',enCompleta()));
+addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&hayPantallaCompleta)alternarCompleta();});
+
+// APUNTAR HABILIDADES: se mantiene el botón, se dirige y se lanza al soltar.
+// Sin dirigir (toque rápido) la habilidad se lanza como siempre.
+const APUNTABLES={perforante:{fn:()=>perforante(),lista:()=>!(j.cd>0)},lluvia:{fn:()=>lanzarLluvia(),lista:()=>!(j.lcd>0)},dash:{fn:()=>impulso(),lista:()=>!(j.dcd>0),enDialogo:true}};
+let punteria=null; // {hab, a: ángulo, k: distancia de 0 a 1, boton o dedo}
+const puedeApuntar=hab=>pantalla==='juego'&&!pausa&&!premio&&!congelado()&&!(j.intro>0)&&j.hp>0&&(APUNTABLES[hab].enDialogo||!enEntrada())&&APUNTABLES[hab].lista();
+function objetivoApuntado(){
+  const d=punteria.hab==='lluvia'?60+punteria.k*320:200;
+  const x=j.x+Math.cos(punteria.a)*d,y=j.y+Math.sin(punteria.a)*d;
+  return punteria.hab==='lluvia'?{x:Math.max(20,Math.min(880,x)),y:Math.max(20,Math.min(580,y))}:{x,y};
+}
+function soltarHabilidad(){
+  const q=punteria;if(!q)return;
+  if(q.a===null){punteria=null;APUNTABLES[q.hab].fn();return;}
+  const antes=[manual,raton],obj=objetivoApuntado();punteria=null;
+  const m=mando;
+  if(q.hab==='dash')mando={dx:Math.cos(q.a),dy:Math.sin(q.a)}; // lo apuntado manda sobre el movimiento
+  manual=true;raton=obj;APUNTABLES[q.hab].fn();[manual,raton]=antes;mando=m;
+}
+function dibujarPunteria(){
+  if(!punteria||punteria.a===null||pausa)return;
+  const o=objetivoApuntado(),largo=punteria.hab==='perforante'?1000:punteria.hab==='dash'?DASH.velocidad*DASH.duracion:Math.hypot(o.x-j.x,o.y-j.y);
+  ctx.save();ctx.lineCap='round';
+  for(const [ancho,color] of [[7,'rgba(26,14,30,.75)'],[3,'#ffd92e']]){
+    ctx.lineWidth=ancho;ctx.strokeStyle=color;ctx.setLineDash([14,10]);
+    ctx.beginPath();ctx.moveTo(j.x,j.y);ctx.lineTo(j.x+Math.cos(punteria.a)*largo,j.y+Math.sin(punteria.a)*largo);ctx.stroke();
+    if(punteria.hab==='lluvia'){ctx.setLineDash([]);ctx.beginPath();ctx.ellipse(o.x,o.y,LLUVIA.radio,LLUVIA.radio*0.7,0,0,7);ctx.stroke();}
+  }
+  ctx.restore();
+}
+// Pantallas táctiles: mantener el botón de la habilidad y arrastrar
+function iniciarToque(hab,boton,e){
+  e.preventDefault();
+  if(punteria){if(hab==='dash')impulso();return;} // esquivar no espera a que termines de apuntar
+  if(!puedeApuntar(hab))return;
+  boton.setPointerCapture(e.pointerId);
+  punteria={hab,dedo:e.pointerId,x0:e.clientX,y0:e.clientY,a:null,k:0,lejos:false};
+}
+for(const [hab,boton] of [['perforante',boton1],['lluvia',boton3],['dash',document.getElementById('dash')]]){
+  boton.style.touchAction='none';
+  boton.addEventListener('pointermove',e=>{
+    const q=punteria;if(!q||q.dedo!==e.pointerId)return;
+    const dx=e.clientX-q.x0,dy=e.clientY-q.y0,d=Math.hypot(dx,dy);
+    if(d>24){q.a=Math.atan2(dy,dx);q.k=Math.min(1,(d-24)/90);q.lejos=true;}else q.a=null;
+  });
+  boton.addEventListener('pointerup',e=>{
+    const q=punteria;if(!q||q.dedo!==e.pointerId)return;
+    if(q.lejos&&q.a===null)punteria=null;else soltarHabilidad(); // volver el dedo al botón cancela
+  });
+  boton.addEventListener('pointercancel',e=>{if(punteria?.dedo===e.pointerId)punteria=null;});
+}
+
+// MANDO (Android y computadora), con la distribución estándar tipo Xbox / PlayStation
+const ZONA_MUERTA=0.25;
+let usandoMando=false,botonesAntes=[],ejeAntes=0,repetir=0,focoMenu=0,menuVisto='',apunte=null,relojAviso=0;
+function avisoMando(texto){
+  let a=document.getElementById('aviso-mando');
+  if(!a){a=document.createElement('div');a.id='aviso-mando';a.setAttribute('role','status');
+    a.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:8px 14px;border-radius:10px;background:#232842;border:2px solid #ffd76a;color:#fff;font-size:13px;pointer-events:none';
+    document.body.appendChild(a);}
+  a.textContent=texto;a.hidden=false;clearTimeout(relojAviso);relojAviso=setTimeout(()=>a.hidden=true,3500);
+}
+function soltarMando(){
+  if(!usandoMando)return;
+  usandoMando=false;mando.dx=mando.dy=0;apunte=null;document.body.classList.remove('con-mando');
+  for(const b of document.querySelectorAll('.mando-foco'))b.classList.remove('mando-foco');
+}
+for(const n of ['pointerdown','pointermove','keydown'])addEventListener(n,soltarMando,true);
+const botonesMenu=()=>{
+  const caja=!tienda.hidden?tienda:!portada.hidden&&pantalla==='portada'?portada:null;
+  return caja?[...caja.querySelectorAll('button')].filter(b=>!b.disabled):null;
+};
+function marcarFoco(lista){
+  for(const b of document.querySelectorAll('.mando-foco'))if(b!==lista[focoMenu])b.classList.remove('mando-foco');
+  const b=lista[focoMenu];if(!b||b.classList.contains('mando-foco'))return;
+  b.classList.add('mando-foco');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'});
+}
+function leerMando(dt){
+  let pads=[];try{pads=[...(navigator.getGamepads?.()||[])].filter(p=>p&&p.connected);}catch{}
+  if(!pads.length){botonesAntes=[];mando.dx=mando.dy=0;if(punteria?.boton!==undefined)punteria=null;return;}
+  // si hay varios, manda el que se esté tocando
+  const p=pads.find(p=>p.buttons.some(b=>b.pressed)||p.axes.some(v=>Math.abs(v)>0.5))||pads[0];
+  const pulsado=p.buttons.map(b=>b.pressed||b.value>0.5);
+  const nuevo=i=>!!pulsado[i]&&!botonesAntes[i];
+  const palanca=(a,b)=>{const x=p.axes[a]||0,y=p.axes[b]||0;return Math.hypot(x,y)>ZONA_MUERTA?[x,y]:[0,0];};
+  let [x,y]=palanca(0,1);const [ax,ay]=palanca(2,3);
+  const cx=!!pulsado[15]-!!pulsado[14],cy=!!pulsado[13]-!!pulsado[12];
+  if(cx||cy){x=cx;y=cy;}
+  const algo=x||y||ax||ay||pulsado.some((v,i)=>v&&!botonesAntes[i]);
+  if(algo&&!usandoMando){usandoMando=true;document.body.classList.add('con-mando');toque=null;}
+  const antesDe=botonesAntes;botonesAntes=pulsado;
+  if(!usandoMando)return;
+  if(algo&&audio&&audio.state!=='running')audio.resume();
+  const press=i=>!!pulsado[i]&&!antesDe[i];
+  // tarjeta de premio: cualquier botón la cierra
+  if(premio&&pantalla==='juego'&&!pausa){mando.dx=mando.dy=0;if([0,1,2,3,9].some(press))cerrarPremio();return;}
+  const lista=botonesMenu();
+  if(lista){
+    punteria=null;
+    mando.dx=mando.dy=0;
+    const titulo=(!tienda.hidden&&tienda.querySelector('h2')?.textContent.split(/[·:]/)[0])||'portada';
+    if(titulo!==menuVisto){menuVisto=titulo;focoMenu=0;}
+    focoMenu=Math.max(0,Math.min(focoMenu,lista.length-1));
+    const eje=Math.abs(y)>0.5?Math.sign(y):Math.abs(x)>0.5?Math.sign(x):0;
+    if(eje){
+      if(eje!==ejeAntes||(repetir-=dt)<=0){repetir=eje!==ejeAntes?0.4:0.15;focoMenu=(focoMenu+eje+lista.length)%lista.length;}
+    }
+    ejeAntes=eje;marcarFoco(lista);
+    if(press(0))lista[focoMenu]?.click();
+    else if(press(1)){const v=lista.find(b=>/^(Volver|▶ Continuar)/.test(b.textContent));v?.click();}
+    else if(press(9)){if(pantalla==='portada'&&tienda.hidden)comenzar();else if(enPausa)reanudar();}
+    return;
+  }
+  menuVisto='';ejeAntes=0;
+  for(const b of document.querySelectorAll('.mando-foco'))b.classList.remove('mando-foco');
+  if(document.activeElement?.tagName==='BUTTON')document.activeElement.blur();
+  if(pantalla!=='juego'){mando.dx=mando.dy=0;return;}
+  const d=Math.hypot(x,y);mando.dx=d?x/d*100:0;mando.dy=d?y/d*100:0;
+  // apuntado manual: la mira acompaña al ángel en la dirección del stick derecho
+  if(manual){
+    if(!apunte)apunte={a:(j.mira??1)<0?Math.PI:0,r:180}; // la mira se ve desde el principio
+    if(ax||ay)apunte={a:Math.atan2(ay,ax),r:80+Math.min(1,Math.hypot(ax,ay))*180};
+    if(apunte)raton={x:j.x+Math.cos(apunte.a)*apunte.r,y:j.y+Math.sin(apunte.a)*apunte.r};
+  }
+  if(press(9)||press(8)){alternarPausa();return;}
+  for(const [hab,botones] of [['dash',[0,4]],['perforante',[2,5]],['lluvia',[1,7]]]){
+    const i=botones.find(press);
+    if(i!==undefined&&!punteria&&puedeApuntar(hab))punteria={hab,boton:i,a:manual&&apunte?apunte.a:null,k:0.5}; // en manual parte de la mira
+  }
+  if(punteria?.boton!==undefined){
+    if(ax||ay){punteria.a=Math.atan2(ay,ax);punteria.k=Math.min(1,Math.max(0,(Math.hypot(ax,ay)-ZONA_MUERTA)/(0.95-ZONA_MUERTA)));}
+    if(press(11))punteria=null; // pulsar el stick derecho cancela
+    else if(!pulsado[punteria.boton])soltarHabilidad();
+  }
+  if((press(0)||press(4))&&punteria&&punteria.hab!=='dash')impulso(); // esquivar mientras apuntas otra
+  if(press(3)||press(6))lanzarAmanecer();
+}
+addEventListener('gamepadconnected',()=>avisoMando('🎮 Mando conectado'));
+addEventListener('gamepaddisconnected',()=>{
+  avisoMando('Mando desconectado');soltarMando();mando.dx=mando.dy=0;
+  if(pantalla==='juego'&&!pausa&&tienda.hidden)menuPausa();
+});
+
 // Joystick y botones grandes para pantallas táctiles (celular y iPad)
 var tactil=false;
 function modoTactil(){
   if(tactil)return;tactil=true;document.body.classList.add('tactil');
   const caja=document.getElementById('acciones');
   for(const id of ['amanecer','lluvia','habilidad','dash','pausa'])caja.appendChild(document.getElementById(id));
-  if(document.documentElement.requestFullscreen){
-    const b=document.createElement('button');b.textContent='⛶ Pantalla completa';
-    b.onclick=()=>{b.blur();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
-    document.getElementById('controles').prepend(b);
-    b.textContent='⛶';b.title='Pantalla completa';b.setAttribute('aria-label','Pantalla completa');
-  }
+  if(botonCompleta){botonCompleta.textContent='⛶';document.getElementById('controles').prepend(botonCompleta);}
   actualizarBotonPausa();
 }
 {

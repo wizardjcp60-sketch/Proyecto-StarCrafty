@@ -16,6 +16,25 @@ CONTROLES
 - Pausa: botón «⏸ Pausa» (también en los mandos táctiles) o tecla Esc / P. Abre el menú
   de pausa con Continuar, Cómo jugar, Reiniciar partida y Menú principal.
 
+MANDO (ANDROID Y COMPUTADORA)
+- Conéctalo por USB o Bluetooth y pulsa un botón para que el juego lo detecte.
+- Stick izquierdo o cruceta: moverse. Stick derecho: apuntar (con apuntado manual).
+- Apuntar habilidades (dash, flecha perforante y lluvia): mantén el botón, dirige con el stick
+  derecho y suelta para lanzar. Un toque rápido la lanza como siempre. Pulsar el stick
+  derecho cancela. En celular: mantén el botón, arrastra y suelta (volver al botón cancela).
+- A / LB: dash. X / RB: flecha perforante. B / RT: lluvia. Y / LT: amanecer. Start: pausa.
+- En menús y tienda: cruceta o stick eligen, A acepta, B vuelve.
+- En Android, al usar el mando se ocultan los botones táctiles; vuelven al tocar la pantalla.
+- Nombres de botones tipo Xbox (en PlayStation: A=✕, B=○, X=□, Y=△).
+
+PANTALLA COMPLETA
+- Botón «⛶ Pantalla completa», tecla F o menú Opciones. El navegador no permite
+  activarla solo con el mando.
+
+LECTURA DE JEFES
+- En Opciones: Lenta, Normal o Rápida. Cambia cuánto duran los diálogos de entrada y derrota.
+  Ver const LECTURA.
+
 MÓVIL (ANDROID / IPHONE)
 - Al tocar la pantalla se activan los mandos táctiles: joystick a la izquierda y cuatro
   botones circulares a la derecha (amanecer, lluvia, flecha perforante y dash), con
