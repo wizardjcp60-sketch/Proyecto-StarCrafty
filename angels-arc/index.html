@@ -82,7 +82,7 @@ body.tactil #acciones button:last-child{
   body.tactil #joystick{bottom:calc(8px + env(safe-area-inset-bottom))}
   body.tactil #acciones{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}
 }
-/* Apuntado manual táctil: joystick derecho, con las habilidades encima */
+/* Joystick derecho táctil (manual, o asistido si se activa), con las habilidades encima */
 #mira{display:none}
 body.tactil.mira-activa #mira{display:block;position:fixed;z-index:10;right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:var(--joy-mando);height:var(--joy-mando);border-radius:50%;background:#52315299;border:3px solid #ff9a6a99;touch-action:none}
 #mira-perilla{position:absolute;left:calc(50% - 28px);top:calc(50% - 28px);width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe1d0,#e06a25);box-shadow:0 3px 10px #0009;pointer-events:none}
@@ -664,9 +664,12 @@ function menuDificultad(volver=inicio){
 }
 let miraTactil=null; // {a, r}: mira del joystick derecho, con las mismas distancias que el mando
 function fijarMira(){if(miraTactil)raton={x:j.x+Math.cos(miraTactil.a)*miraTactil.r,y:j.y+Math.sin(miraTactil.a)*miraTactil.r};}
+// Con joystick derecho en pantalla (manual, o asistido si se activa en Opciones) las habilidades no se arrastran
+const hayJoyDerecho=()=>tactil&&(manual||joyAsistido);
+let inclinacion=null; // {a, k}: hacia dónde se está empujando el joystick derecho ahora
 function actualizarMiraTactil(){
   const activa=manual&&tactil&&!usandoMando;
-  document.body.classList.toggle('mira-activa',manual&&tactil);
+  document.body.classList.toggle('mira-activa',hayJoyDerecho());
   if(!activa){if(miraTactil){miraTactil=null;raton=null;}return;}
   if(!miraTactil)miraTactil={a:(j.mira??1)<0?Math.PI:0,r:180};
   fijarMira();
@@ -1676,15 +1679,16 @@ function estrella(x,y,fase){
   ctx.restore();
 }
 // OPCIONES: límite de FPS y sacudida de pantalla (se guardan en este navegador)
-let limiteFps=0,temblor=true,lectura='normal',turno=0; // 0 = sin límite (lo marca la pantalla)
-try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;if(o?.lectura==='lento'||o?.lectura==='rapido')lectura=o.lectura;}catch{}
+let limiteFps=0,temblor=true,lectura='normal',joyAsistido=false,turno=0; // 0 = sin límite (lo marca la pantalla)
+try{const o=JSON.parse(localStorage.getItem('angelsArcOpciones'));if([0,30,60,120].includes(o?.fps))limiteFps=o.fps;if(o?.temblor===false)temblor=false;if(o?.lectura==='lento'||o?.lectura==='rapido')lectura=o.lectura;if(o?.joyAsistido===true)joyAsistido=true;}catch{}
 // Velocidad de los diálogos de jefes (multiplica el paso del tiempo mientras hablan)
 const LECTURA={lento:{nombre:'Lenta',k:0.6},normal:{nombre:'Normal',k:1},rapido:{nombre:'Rápida',k:1.5}};
 const ritmoLectura=()=>LECTURA[lectura].k;
-const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor,lectura}));}catch{}};
+const guardarOpciones=()=>{try{localStorage.setItem('angelsArcOpciones',JSON.stringify({fps:limiteFps,temblor,lectura,joyAsistido}));}catch{}};
 function menuOpciones(volver=inicio){
   const otra=()=>{guardarOpciones();menuOpciones(volver);};
   menu('Opciones',[
+    ...(tactil?[[`🕹️ Joystick derecho en asistido: ${joyAsistido?'Sí':'No'}`,true,()=>{joyAsistido=!joyAsistido;otra();}]]:[]),
     ...[30,60,120,0].map(n=>[`${limiteFps===n?'✅ ':''}${n?n+' FPS':'FPS sin límite'}`,true,()=>{limiteFps=n;turno=0;otra();}]),
     [`📳 Sacudida de pantalla: ${temblor?'Sí':'No'}`,true,()=>{temblor=!temblor;otra();}],
     [`💬 Lectura de jefes: ${LECTURA[lectura].nombre}`,true,()=>{const c=Object.keys(LECTURA);lectura=c[(c.indexOf(lectura)+1)%c.length];otra();}],
@@ -1852,7 +1856,7 @@ function inicio(){
   document.body.classList.add('en-portada');mostrarApuntado();mostrarDificultad();actualizarBotonPausa();
 }
 function ayuda(volver=inicio){
-  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Q lanza la flecha perforante, E hace un dash, T lanza la lluvia de flechas y R la Flecha del Amanecer cuando su barra está llena. Mantén Q, E o T, apunta con el mouse y suelta para lanzar (clic derecho cancela). Recoge materiales, compra mejoras y sobrevive 19 oleadas. Con mando: stick izquierdo o cruceta mueve, stick derecho apunta (manual), A dash, X flecha perforante, B lluvia, Y amanecer y Start pausa. Mantén A, X o B y dirige con el stick derecho; suelta para lanzar. En el celular, mantén el botón de la habilidad y arrastra. En los menús: cruceta elige, A acepta y B vuelve. F: pantalla completa.',[['Volver',true,volver]]);
+  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Q lanza la flecha perforante, E hace un dash, T lanza la lluvia de flechas y R la Flecha del Amanecer cuando su barra está llena. Mantén Q, E o T, apunta con el mouse y suelta para lanzar (clic derecho cancela). Recoge materiales, compra mejoras y sobrevive 19 oleadas. Con mando: stick izquierdo o cruceta mueve, stick derecho apunta (manual), A dash, X flecha perforante, B lluvia, Y amanecer y Start pausa. Mantén A, X o B y dirige con el stick derecho; suelta para lanzar. En el celular, mantén el botón de la habilidad y arrastra; si tienes el joystick derecho (manual, o asistido activándolo en Opciones), mantén el botón y apunta con el joystick. En los menús: cruceta elige, A acepta y B vuelve. F: pantalla completa.',[['Volver',true,volver]]);
 }
 let enPausa=false;
 function actualizarBotonPausa(){
@@ -3486,10 +3490,18 @@ addEventListener('keydown',e=>{if(e.code==='KeyF'&&!e.repeat&&!e.ctrlKey&&!e.met
 const APUNTABLES={perforante:{fn:()=>perforante(),lista:()=>!(j.cd>0)},lluvia:{fn:()=>lanzarLluvia(),lista:()=>!(j.lcd>0)},dash:{fn:()=>impulso(),lista:()=>!(j.dcd>0),enDialogo:true}};
 let punteria=null; // {hab, a: ángulo, k: distancia de 0 a 1, boton o dedo}
 const puedeApuntar=hab=>pantalla==='juego'&&!pausa&&!premio&&!congelado()&&!(j.intro>0)&&j.hp>0&&(APUNTABLES[hab].enDialogo||!enEntrada())&&APUNTABLES[hab].lista();
+// Distancia desde (x,y) hasta el borde del rectángulo en la dirección a
+function hastaElBorde(x,y,a,x0,y0,x1,y1){
+  const c=Math.cos(a),s=Math.sin(a);
+  return Math.max(0,Math.min(c>1e-6?(x1-x)/c:c<-1e-6?(x0-x)/c:Infinity,s>1e-6?(y1-y)/s:s<-1e-6?(y0-y)/s:Infinity));
+}
 function objetivoApuntado(){
   // con mouse, la lluvia cae justo donde está el cursor
   if(punteria.tecla&&punteria.hab==='lluvia'&&raton)return{x:Math.max(20,Math.min(880,raton.x)),y:Math.max(20,Math.min(580,raton.y))};
-  const d=punteria.hab==='lluvia'?60+punteria.k*320:200;
+  // táctil en manual: la lluvia cae en la mira
+  if(punteria.dedo!==undefined&&punteria.hab==='lluvia'&&manual&&miraTactil&&raton)return{x:Math.max(20,Math.min(880,raton.x)),y:Math.max(20,Math.min(580,raton.y))};
+  // táctil en asistido: la lluvia llega a todo el mapa, igual que con el mouse en PC
+  const d=punteria.hab!=='lluvia'?200:punteria.dedo!==undefined?punteria.k*hastaElBorde(j.x,j.y,punteria.a,20,20,880,580):60+punteria.k*320;
   const x=j.x+Math.cos(punteria.a)*d,y=j.y+Math.sin(punteria.a)*d;
   return punteria.hab==='lluvia'?{x:Math.max(20,Math.min(880,x)),y:Math.max(20,Math.min(580,y))}:{x,y};
 }
@@ -3539,20 +3551,25 @@ function dibujarPunteria(){
   }
   ctx.restore();
 }
-// Pantallas táctiles: mantener el botón de la habilidad y arrastrar
+// Pantallas táctiles: mantener el botón y apuntar arrastrando, o con el joystick derecho si está en pantalla
 function iniciarToque(hab,boton,e){
   e.preventDefault();
   if(punteria){if(hab==='dash')impulso();return;} // esquivar no espera a que termines de apuntar
   if(!puedeApuntar(hab))return;
   boton.setPointerCapture(e.pointerId);
-  punteria={hab,dedo:e.pointerId,x0:e.clientX,y0:e.clientY,a:miraTactil?miraTactil.a:null,k:0.5,lejos:false};
+  punteria={hab,dedo:e.pointerId,x0:e.clientX,y0:e.clientY,a:miraTactil?miraTactil.a:inclinacion?inclinacion.a:null,k:inclinacion?inclinacion.k:0.5,lejos:false,joystick:hayJoyDerecho()};
 }
 for(const [hab,boton] of [['perforante',boton1],['lluvia',boton3],['dash',document.getElementById('dash')]]){
   boton.style.touchAction='none';
   boton.addEventListener('pointermove',e=>{
-    const q=punteria;if(!q||q.dedo!==e.pointerId)return;
+    const q=punteria;if(!q||q.dedo!==e.pointerId||q.joystick)return;
     const dx=e.clientX-q.x0,dy=e.clientY-q.y0,d=Math.hypot(dx,dy);
-    if(d>24){q.a=Math.atan2(dy,dx);q.k=Math.min(1,(d-24)/90);q.lejos=true;}else if(q.lejos)q.a=null;
+    if(d>24){
+      q.a=Math.atan2(dy,dx);q.lejos=true;
+      // el alcance máximo se logra antes de salirse de la pantalla, aunque el botón esté junto al borde
+      const tope=Math.max(32,Math.min(130,hastaElBorde(q.x0,q.y0,q.a,0,0,innerWidth,innerHeight)-6));
+      q.k=Math.min(1,(d-24)/(tope-24));
+    }else if(q.lejos)q.a=null;
   });
   boton.addEventListener('pointerup',e=>{
     const q=punteria;if(!q||q.dedo!==e.pointerId)return;
@@ -3698,11 +3715,12 @@ function modoTactil(){
     let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
     const d=Math.hypot(dx,dy),m=Math.min(1,d/tope);if(d>tope){dx*=tope/d;dy*=tope/d;}
     perilla.style.transform=`translate(${dx}px,${dy}px)`;
-    if(!miraTactil||m<=ZONA_MUERTA)return; // al soltar, la mira se queda donde estaba
-    miraTactil={a:Math.atan2(dy,dx),r:80+m*180};fijarMira();
-    if(punteria?.dedo!==undefined){punteria.a=miraTactil.a;punteria.k=Math.min(1,(m-ZONA_MUERTA)/(0.95-ZONA_MUERTA));}
+    if(m<=ZONA_MUERTA){inclinacion=null;return;} // al soltar, la mira se queda donde estaba
+    inclinacion={a:Math.atan2(dy,dx),k:Math.min(1,(m-ZONA_MUERTA)/(0.95-ZONA_MUERTA))};
+    if(miraTactil){miraTactil={a:inclinacion.a,r:80+m*180};fijarMira();}
+    if(punteria?.dedo!==undefined)Object.assign(punteria,inclinacion);
   };
-  const soltar=e=>{if(e.pointerId!==dedo)return;dedo=null;perilla.style.transform='';};
+  const soltar=e=>{if(e.pointerId!==dedo)return;dedo=null;inclinacion=null;perilla.style.transform='';};
   base.addEventListener('pointerdown',e=>{e.preventDefault();dedo=e.pointerId;base.setPointerCapture(dedo);mover(e);});
   base.addEventListener('pointermove',e=>{if(e.pointerId===dedo)mover(e);});
   for(const n of ['pointerup','pointercancel','lostpointercapture'])base.addEventListener(n,soltar);

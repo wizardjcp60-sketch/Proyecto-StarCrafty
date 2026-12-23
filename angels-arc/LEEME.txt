@@ -21,7 +21,14 @@ CONTROLES
 APUNTADO MANUAL EN ANDROID / IPHONE
 - Con apuntado manual aparece un joystick derecho. Mueve la mira alrededor del ángel con
   las mismas distancias que el stick derecho del mando; al soltarlo, la mira se queda.
-- Los botones de habilidad apuntan a la mira; también puedes arrastrarlos para dirigir.
+- Habilidades: mantén el botón, apunta con el joystick derecho y suelta. No se arrastran.
+  Un toque rápido las lanza hacia la mira.
+
+APUNTADO ASISTIDO EN ANDROID / IPHONE
+- Sin joystick derecho (por defecto): mantén el botón, arrastra y suelta. La lluvia llega
+  a todo el mapa.
+- Opciones > «Joystick derecho en asistido: Sí»: mantén el botón, apunta con el joystick
+  y suelta. Los botones no se arrastran. Un toque rápido apunta solo.
 
 ADMIN (PC Y ANDROID)
 - Botón 🛠️ en la portada y bajo el juego. Código: ADMIN (en mayúsculas); se pide cada vez que entras.
@@ -38,7 +45,8 @@ MANDO (ANDROID Y COMPUTADORA)
 - Stick izquierdo o cruceta: moverse. Stick derecho: apuntar (con apuntado manual).
 - Apuntar habilidades (dash, flecha perforante y lluvia): mantén el botón, dirige con el stick
   derecho y suelta para lanzar. Un toque rápido la lanza como siempre. Pulsar el stick
-  derecho cancela. En celular: mantén el botón, arrastra y suelta (volver al botón cancela).
+  derecho cancela. En celular sin joystick derecho: mantén el botón, arrastra y suelta
+  (volver al botón cancela).
 - A / LB: dash. X / RB: flecha perforante. B / RT: lluvia. Y / LT: amanecer. Start: pausa.
 - En menús y tienda: cruceta o stick eligen, A acepta, B vuelve.
 - En Android, al usar el mando se ocultan los botones táctiles; vuelven al tocar la pantalla.
