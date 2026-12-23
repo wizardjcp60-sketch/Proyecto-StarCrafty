@@ -81,7 +81,7 @@ REGLAS
   absorbe 30 de daño antes de tocar tu vida y se agota solo con golpes. Otro escudo lo
   rellena; se pierde al terminar la oleada.
 - Cada oleada abre con un cartel (OLEADA N, ¡COMIENZA!) de 2.4 s; nadie se mueve ni ataca.
-- 19 oleadas. Las normales duran 25 segundos; las de jefe terminan al derrotarlo y dan
+- 22 oleadas. Las normales duran 25 segundos; las de jefe terminan al derrotarlo y dan
   20 estrellas (según la dificultad). Sobrevivir a todas es ganar.
 - Cada enemigo eliminado suelta una estrellita dorada (vale 2).
 - Entre oleadas, la tienda ofrece 3 mejoras al azar. Con nivel máximo (dejan de salir al llegar a él):
@@ -105,7 +105,9 @@ JEFES (const JEFES; la vida indicada es la de Normal)
   Fase 2 (50 %): cambia el escenario y la música; tajos, hileras de cristales, anillos de ojos
   con hueco y rayos verticales. Suelta el Lazo de Nyxara.
   En fase 2 caen púas sin parar bajo el ángel. Bajo 25 %: FURIA FINAL (casi sin pausas).
-- Oleada 19: Abadón, Rey de la Ruina (6500), el jefe final.
+- Oleada 19: Solaria, La Emperatriz del Sol (13000). Lluvia Solar, Ráfaga de Fuego, Ondas de Fuego
+  Solar y Explosión de Supernova (sal del círculo). Furia al 50 %. Regala la Chispa Solar.
+- Oleada 22: Abadón, Rey de la Ruina (6500), el jefe final.
 
 RELIQUIAS (const RELIQUIAS; las suelta cada jefe y son pasivas)
 - Corazón de Piedra (Gárgola): bloquea un golpe cada 20 s.
@@ -433,3 +435,10 @@ CAMBIOS
 
 - 23/12/2026: corregido: el Ángel Caído no lanzaba sus anillos de plumas (función repetida; ahora anilloPlumas).
 - 23/12/2026: regalos de jefes con las imágenes nuevas recortadas, sin borde de color ni anillo añadido.
+- 23/12/2026: Solaria: quitada la mancha borrosa (efecto de nube) de los 4 braseros de arriba y llamas reacomodadas sobre ellos.
+- 23/12/2026: Solaria: música propia nueva (musSolar, más intensa en FURIA) y ya no usa los cuadros cortados ni los borrosos de vuelo; efectos de sol dibujados aparte.
+- 23/12/2026: Solaria: más poses y movimiento (aleteo, vestido que ondea, estela, soles en órbita y chispas), quitada la raya negra y tema nuevo para la fase 2.
+- 23/12/2026: Solaria: efectos nuevos en todas sus habilidades y fase 2 más difícil (más columnas y ondas, 3 rayos, anillos de fuego, menos descanso).
+- 23/12/2026: regalo de Solaria: icono de corona nueva y ahora lanza un meteorito de fuego cada 8 s.
+- 23/12/2026: regalo de Solaria: icono cambiado por la corona exacta enviada (solo se quitó el fondo negro); mantiene el meteorito de fuego cada 8 s.
+- 23/12/2026: el regalo de Solaria ahora se llama Corona Solar.
