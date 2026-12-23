@@ -34,8 +34,9 @@ ADMIN (PC Y ANDROID)
 - Botón 🛠️ en la portada y bajo el juego. Código: ADMIN (en mayúsculas); se pide cada vez que entras.
 - Reúne probar jefe, muerte de jefe, amanecer, equipo de prueba, inmortal y sin CD.
 - Al probar un jefe ya tienes los regalos (reliquias) de todos los jefes anteriores.
-- «Stats de mi partida»: si abres Admin desde una partida (pausa), la prueba usa tus stats,
-  mejoras, hadita y reliquias. Desde la portada usa las mejoras según la oleada.
+- «Stats de mi partida»: la prueba usa la vida (actual y máxima), mejoras, hadita y reliquias
+  de tu última partida, aunque ya hayas vuelto a la portada. Sin partida previa usa las stats base.
+- «Mejoras según la oleada» viene apagado; solo se usa si no hay partida guardada.
 - «Inmortal» y «Sin CD» funcionan en pruebas y en la partida (sin CD también llena el amanecer).
   Con alguno activado no se guardan las Alas del Alba.
 - Las pruebas no guardan nada; al salir de una prueba la partida empieza de cero.
@@ -425,3 +426,8 @@ CAMBIOS
 - 22/12/2026: el nivel elegido se guarda; elegir el mismo no reinicia; el ritmo de aparición
   distingue los niveles en todas las oleadas; los jefes van ×0,9 en Fácil y ×1,1 en Difícil.
   Nuevo menú «Opciones»: 30/60/120 FPS o sin límite y sacudida de pantalla sí/no.
+- 23/12/2026: nuevos mapas de Nyxara (luna en fase 1, eclipse en fase 2) y suelo ajustado a ellos.
+- 23/12/2026: mientras los jefes hablan no hay daño y el ángel aparece delante de ellos y puede moverse.
+
+- 23/12/2026: corregido: el Ángel Caído no lanzaba sus anillos de plumas (función repetida; ahora anilloPlumas).
+- 23/12/2026: regalos de jefes con las imágenes nuevas recortadas, sin borde de color ni anillo añadido.
