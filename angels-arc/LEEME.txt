@@ -8,11 +8,11 @@ CONTROLES
 - Moverse: WASD, teclas de flecha o arrastrar con el dedo/mouse.
 - Disparo normal: automático. En el menú o la tienda eliges asistido (enemigo más cercano) o manual (hacia el mouse).
 - Flecha perforante: tecla Q o su botón. Atraviesa enemigos, triple daño, 6 s de recarga.
-- Lluvia de flechas: tecla T o su botón. 4 descargas en una zona (en manual, en la mira;
+- Lluvia de flechas: tecla R o su botón. 4 descargas en una zona (en manual, en la mira;
   en asistido, sobre el grupo más grande). Cada una hace 1.5 veces tu daño. 15 s de recarga.
-- Flecha del Amanecer (ataque final): tecla R o su botón, con la barra de luz llena.
+- Flecha del Amanecer (ataque final): tecla T o su botón, con la barra de luz llena.
 - Dash de luz: tecla E o su botón. Impulso invulnerable, 2.5 s de recarga.
-- Apuntar en PC (asistido y manual): mantén Q, E o T, apunta con el mouse y suelta
+- Apuntar en PC (asistido y manual): mantén Q, E o R, apunta con el mouse y suelta
   para lanzar. Un toque rápido la lanza como siempre. Clic derecho cancela.
 - Botón Sonido (silencia todo) y barras Música y Efectos.
 - Pausa: botón «⏸ Pausa» (también en los mandos táctiles) o tecla Esc / P. Abre el menú

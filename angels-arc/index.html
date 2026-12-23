@@ -195,7 +195,7 @@ body.tactil .portada-pista{display:none}
       </div>
     </div>
     <div class="portada-controles">
-      <span><b>WASD</b> mover</span><span><b>Q</b> flecha perforante</span><span><b>E</b> dash</span><span><b>R</b> amanecer</span><span><b>T</b> lluvia</span><span><b>F</b> pantalla completa</span><span><b>🎮</b> mando</span>
+      <span><b>WASD</b> mover</span><span><b>Q</b> flecha perforante</span><span><b>E</b> dash</span><span><b>R</b> lluvia</span><span><b>T</b> amanecer</span><span><b>F</b> pantalla completa</span><span><b>🎮</b> mando</span>
     </div>
     <div class="portada-pista">Pulsa ENTER para comenzar</div>
   </div>
@@ -204,7 +204,7 @@ body.tactil .portada-pista{display:none}
 <div id="controles">
 <button id="dash">✨ Dash (E)</button>
 <button id="habilidad">Flecha perforante (Q)</button>
-<button id="lluvia">🏹 Lluvia de flechas (T)</button>
+<button id="lluvia">🏹 Lluvia de flechas (R)</button>
 <label>Música <input id="musica" type="range" min="0" max="100" value="50"></label>
 <label>Efectos <input id="volumen" type="range" min="0" max="200" value="100"></label>
 <button id="amanecer">🌅 Amanecer 0%</button>
@@ -1250,7 +1250,7 @@ function amanecerFrente(){ // delante de todo: la explosión de luz que sale del
 }
 const boton4=document.getElementById('amanecer');
 boton4.addEventListener('pointerdown',lanzarAmanecer);
-addEventListener('keydown',e=>{if(e.code==='KeyR'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!pausa)lanzarAmanecer();});
+addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!pausa)lanzarAmanecer();});
 function actualizar(dt){
   limitarArena();
   moverJuego(dt);
@@ -1758,13 +1758,13 @@ function dibujar(){
   if(muerte)textoMuerte();
   const luz=Math.floor(j.luz/AMANECER.carga*100),lista=luz>=100;
   boton4.disabled=!lista;
-  boton4.textContent=tactil?(lista?'🌅 ¡Ya!':`🌅 ${luz}%`):lista?'🌅 ¡Amanecer listo! (R)':`🌅 Amanecer ${luz}%`;
+  boton4.textContent=tactil?(lista?'🌅 ¡Ya!':`🌅 ${luz}%`):lista?'🌅 ¡Amanecer listo! (T)':`🌅 Amanecer ${luz}%`;
   boton4.style.background=`linear-gradient(90deg,#a8531f ${luz}%,#2b3152 ${luz}%)`;
   boton4.style.boxShadow=lista?`0 0 ${12+Math.sin(performance.now()/150)*8}px #ffd92e`:'none';
   boton2.disabled=j.dcd>0;
   boton2.textContent=j.dcd>0?`Dash ${Math.ceil(j.dcd)}`:tactil?'✨ Dash':'✨ Dash (E)';
   boton3.disabled=j.lcd>0;
-  boton3.textContent=j.lcd>0?`Lluvia ${Math.ceil(j.lcd)}`:tactil?'🏹 Lluvia':'🏹 Lluvia de flechas (T)';
+  boton3.textContent=j.lcd>0?`Lluvia ${Math.ceil(j.lcd)}`:tactil?'🏹 Lluvia':'🏹 Lluvia de flechas (R)';
   boton1.disabled=j.cd>0;
   boton1.textContent=j.cd>0?(tactil?`${Math.ceil(j.cd)} s`:`Recargando ${Math.ceil(j.cd)}`):tactil?'➶ Flecha':'Flecha perforante (Q)';
   for(let i=1;i<j.armas;i++){const a=i*6.28/j.armas;bola(j.x+Math.cos(a)*48,j.y-18+Math.sin(a)*48,5,'#ffd92e');}
@@ -1871,7 +1871,7 @@ function inicio(){
   document.body.classList.add('en-portada');mostrarApuntado();mostrarDificultad();actualizarBotonPausa();
 }
 function ayuda(volver=inicio){
-  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Q lanza la flecha perforante, E hace un dash, T lanza la lluvia de flechas y R la Flecha del Amanecer cuando su barra está llena. Mantén Q, E o T, apunta con el mouse y suelta para lanzar (clic derecho cancela). Recoge materiales, compra mejoras y sobrevive 19 oleadas. Con mando: stick izquierdo o cruceta mueve, stick derecho apunta (manual), A dash, X flecha perforante, B lluvia, Y amanecer y Start pausa. Mantén A, X o B y dirige con el stick derecho; suelta para lanzar. En el celular, mantén el botón de la habilidad y arrastra; si tienes el joystick derecho (manual, o asistido activándolo en Opciones), mantén el botón y apunta con el joystick. En los menús: cruceta elige, A acepta y B vuelve. F: pantalla completa.',[['Volver',true,volver]]);
+  menu('Muévete con WASD, flechas o el dedo. Disparas solo: al enemigo más cercano (asistido) o hacia el mouse (manual). Q lanza la flecha perforante, E hace un dash, R lanza la lluvia de flechas y T la Flecha del Amanecer cuando su barra está llena. Mantén Q, E o R, apunta con el mouse y suelta para lanzar (clic derecho cancela). Recoge materiales, compra mejoras y sobrevive 19 oleadas. Con mando: stick izquierdo o cruceta mueve, stick derecho apunta (manual), A dash, X flecha perforante, B lluvia, Y amanecer y Start pausa. Mantén A, X o B y dirige con el stick derecho; suelta para lanzar. En el celular, mantén el botón de la habilidad y arrastra; si tienes el joystick derecho (manual, o asistido activándolo en Opciones), mantén el botón y apunta con el joystick. En los menús: cruceta elige, A acepta y B vuelve. F: pantalla completa.',[['Volver',true,volver]]);
 }
 let enPausa=false;
 function actualizarBotonPausa(){
@@ -3608,7 +3608,7 @@ function objetivoApuntado(){
   return punteria.hab==='lluvia'?{x:Math.max(20,Math.min(880,x)),y:Math.max(20,Math.min(580,y))}:{x,y};
 }
 // Teclado: mantener la tecla, apuntar con el mouse y soltar (igual en asistido y manual)
-const TECLAS_HAB={KeyQ:'perforante',KeyE:'dash',KeyT:'lluvia'};
+const TECLAS_HAB={KeyQ:'perforante',KeyE:'dash',KeyR:'lluvia'};
 const ESPERA_APUNTAR=180; // ms: un toque más corto, sin mover el mouse, lanza como siempre
 function apuntarConRaton(){
   const q=punteria;if(!q||!q.tecla||!raton)return;
