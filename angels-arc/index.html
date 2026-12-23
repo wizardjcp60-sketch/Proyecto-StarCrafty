@@ -3500,9 +3500,7 @@ function hastaElBorde(x,y,a,x0,y0,x1,y1){
 function objetivoApuntado(){
   // con mouse, la lluvia cae justo donde está el cursor
   if(punteria.tecla&&punteria.hab==='lluvia'&&raton)return{x:Math.max(20,Math.min(880,raton.x)),y:Math.max(20,Math.min(580,raton.y))};
-  // táctil en manual: la lluvia cae en la mira
-  if(punteria.dedo!==undefined&&punteria.hab==='lluvia'&&manual&&miraTactil&&raton)return{x:Math.max(20,Math.min(880,raton.x)),y:Math.max(20,Math.min(580,raton.y))};
-  // táctil en asistido: la lluvia llega a todo el mapa, igual que con el mouse en PC
+  // táctil (manual o asistido): la lluvia llega a todo el mapa, igual que con el mouse en PC
   const d=punteria.hab!=='lluvia'?200:punteria.dedo!==undefined?punteria.k*hastaElBorde(j.x,j.y,punteria.a,20,20,880,580):60+punteria.k*320;
   const x=j.x+Math.cos(punteria.a)*d,y=j.y+Math.sin(punteria.a)*d;
   return punteria.hab==='lluvia'?{x:Math.max(20,Math.min(880,x)),y:Math.max(20,Math.min(580,y))}:{x,y};
