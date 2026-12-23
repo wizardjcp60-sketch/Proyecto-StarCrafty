@@ -7,14 +7,31 @@ Descomprime el .zip y abre index.html en un navegador. No hay que instalar nada.
 CONTROLES
 - Moverse: WASD, teclas de flecha o arrastrar con el dedo/mouse.
 - Disparo normal: automático. En el menú o la tienda eliges asistido (enemigo más cercano) o manual (hacia el mouse).
-- Flecha perforante: barra espaciadora o su botón. Atraviesa enemigos, triple daño, 6 s de recarga.
-- Lluvia de flechas: tecla E o su botón. 4 descargas en una zona (en manual, en la mira;
+- Flecha perforante: tecla Q o su botón. Atraviesa enemigos, triple daño, 6 s de recarga.
+- Lluvia de flechas: tecla T o su botón. 4 descargas en una zona (en manual, en la mira;
   en asistido, sobre el grupo más grande). Cada una hace 1.5 veces tu daño. 15 s de recarga.
-- Flecha del Amanecer (ataque final): tecla Q o su botón, con la barra de luz llena.
-- Dash de luz: Shift o su botón. Impulso invulnerable, 2.5 s de recarga.
+- Flecha del Amanecer (ataque final): tecla R o su botón, con la barra de luz llena.
+- Dash de luz: tecla E o su botón. Impulso invulnerable, 2.5 s de recarga.
+- Apuntar en PC (asistido y manual): mantén Q, E o T, apunta con el mouse y suelta
+  para lanzar. Un toque rápido la lanza como siempre. Clic derecho cancela.
 - Botón Sonido (silencia todo) y barras Música y Efectos.
 - Pausa: botón «⏸ Pausa» (también en los mandos táctiles) o tecla Esc / P. Abre el menú
   de pausa con Continuar, Cómo jugar, Reiniciar partida y Menú principal.
+
+APUNTADO MANUAL EN ANDROID / IPHONE
+- Con apuntado manual aparece un joystick derecho. Mueve la mira alrededor del ángel con
+  las mismas distancias que el stick derecho del mando; al soltarlo, la mira se queda.
+- Los botones de habilidad apuntan a la mira; también puedes arrastrarlos para dirigir.
+
+ADMIN (PC Y ANDROID)
+- Botón 🛠️ en la portada y bajo el juego. Código: ADMIN (en mayúsculas); se pide cada vez que entras.
+- Reúne probar jefe, muerte de jefe, amanecer, equipo de prueba, inmortal y sin CD.
+- Al probar un jefe ya tienes los regalos (reliquias) de todos los jefes anteriores.
+- «Stats de mi partida»: si abres Admin desde una partida (pausa), la prueba usa tus stats,
+  mejoras, hadita y reliquias. Desde la portada usa las mejoras según la oleada.
+- «Inmortal» y «Sin CD» funcionan en pruebas y en la partida (sin CD también llena el amanecer).
+  Con alguno activado no se guardan las Alas del Alba.
+- Las pruebas no guardan nada; al salir de una prueba la partida empieza de cero.
 
 MANDO (ANDROID Y COMPUTADORA)
 - Conéctalo por USB o Bluetooth y pulsa un botón para que el juego lo detecte.
@@ -200,7 +217,7 @@ HISTORIAL DE MEJORAS
 - Fase FURIA bajo 50 %: más rápido, combos de 3 tajos y 3 picados, anillos de plumas.
 - Entrada desde el cielo, transformación, estelas, aura, plumas, carga de energía y muerte en plumas.
 12. Dash de luz (const DASH)
-- Shift o botón Dash: impulso invulnerable con destello, anillo y estela dorada. Recarga 2.5 s.
+- Tecla E o botón Dash: impulso invulnerable con destello, anillo y estela dorada. Recarga 2.5 s.
 12b. Abadón, Rey de la Ruina, jefe final (función moverBelsebu, hp 6500)
 - Entrada con título, arena oscurecida, brasas y música propia.
 - Fase 1: orbes y golpe devastador. Fase 2: ataque aéreo, pilares y diablillos. Fase 3: cataclismo en espiral.
