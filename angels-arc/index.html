@@ -1683,10 +1683,22 @@ function fuegoCandeleros(t){
   });
   ctx.restore();
 }
+// Arena de la Sirena: contorno pisable para los PIES (deja fuera rocas, columnas, estatuas, antorchas y escalera)
+const ARENA_MAR=[[124,190],[150,135],[288,128],[355,128],[355,172],[545,172],[545,128],[612,128],[750,135],[776,190],[776,255],[850,262],[850,355],
+  [808,362],[808,442],[712,442],[712,482],[632,482],[632,548],[272,548],[272,482],[210,482],[210,422],[92,422],[92,362],[50,355],[50,262],[124,255]];
+function chocarMar(o,pie){ // pie: distancia del centro del objeto a sus pies
+  o.y+=pie;enSalon(o,ARENA_MAR);o.y-=pie;
+}
 function limitarArena(){ // nadie ni nada importante sale del suelo
   if(JEFES[oleada]?.tipo==='nyxara'){for(const o of [j,...enemigos.filter(e=>!e.jefe),...cosas,...escudos])enSalon(o,TRONO_VACIO);return;}
   if(JEFES[oleada]?.tipo==='solaria'){for(const o of [j,...enemigos,...cosas,...escudos])enSalon(o,ARENA_SOL);return;}
   if(JEFES[oleada]?.tipo==='lunaria'){for(const o of [j,...enemigos,...cosas,...escudos])enSalon(o);return;}
+  if(JEFES[oleada]?.tipo==='sirena'){
+    chocarMar(j,18);
+    for(const e of enemigos)chocarMar(e,e.r);
+    for(const o of [...cosas,...escudos])chocarMar(o,8);
+    return;
+  }
   if(JEFES[oleada]?.tipo==='gargola'){
     chocarCandeleros(j,15);
     for(const e of enemigos)if(!(e.jefe&&(e.estado==='vuelo'||e.estado==='entrada')))chocarCandeleros(e,e.r,true);

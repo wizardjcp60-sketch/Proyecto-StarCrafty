@@ -452,3 +452,5 @@ CAMBIOS
 - 23/12/2026: Lunaria: sprites sin manchas oscuras (cuadros cortados sustituidos) y efectos menos brillantes, con los tonos del escenario.
 - 23/12/2026: Lunaria: efectos de habilidades dibujados y animados (FX_LUNA) en lugar de imágenes fijas.
 - 23/12/2026: en Opciones se elige la resolución de dibujo: Normal (900×600), 720p (1080×720) o 1080p (1620×1080); se guarda.
+- 23/12/2026: colisiones en la arena de la Sirena: borde de rocas, escalera, antorchas, columnas y
+  estatuas son sólidos (const ARENA_MAR, function chocarMar).
