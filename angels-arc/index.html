@@ -86,6 +86,8 @@ body.tactil #acciones button:last-child{
 #mira{display:none}
 body.tactil.mira-activa #mira{display:block;position:fixed;z-index:10;right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:var(--joy-mando);height:var(--joy-mando);border-radius:50%;background:#52315299;border:3px solid #ff9a6a99;touch-action:none}
 #mira-perilla{position:absolute;left:calc(50% - 28px);top:calc(50% - 28px);width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe1d0,#e06a25);box-shadow:0 3px 10px #0009;pointer-events:none}
+/* Sin joystick derecho la lluvia va en la columna izquierda: queda sitio para arrastrarla a la derecha */
+body.tactil:not(.mira-activa) #acciones #lluvia{order:-1}
 body.tactil.mira-activa #acciones{bottom:calc(var(--joy-mando) + 24px + env(safe-area-inset-bottom))}
 @media(orientation:portrait){
   body.tactil.mira-activa #acciones{left:8px;right:8px;justify-content:center;grid-template-columns:repeat(5,var(--btn-mando));gap:6px}
@@ -3557,7 +3559,7 @@ function iniciarToque(hab,boton,e){
   if(punteria){if(hab==='dash')impulso();return;} // esquivar no espera a que termines de apuntar
   if(!puedeApuntar(hab))return;
   boton.setPointerCapture(e.pointerId);
-  punteria={hab,dedo:e.pointerId,x0:e.clientX,y0:e.clientY,a:miraTactil?miraTactil.a:inclinacion?inclinacion.a:null,k:inclinacion?inclinacion.k:0.5,lejos:false,joystick:hayJoyDerecho()};
+  punteria={hab,dedo:e.pointerId,x0:e.clientX,y0:e.clientY,a:inclinacion?inclinacion.a:null,k:inclinacion?inclinacion.k:0.5,lejos:false,joystick:hayJoyDerecho()};
 }
 for(const [hab,boton] of [['perforante',boton1],['lluvia',boton3],['dash',document.getElementById('dash')]]){
   boton.style.touchAction='none';
@@ -3566,8 +3568,8 @@ for(const [hab,boton] of [['perforante',boton1],['lluvia',boton3],['dash',docume
     const dx=e.clientX-q.x0,dy=e.clientY-q.y0,d=Math.hypot(dx,dy);
     if(d>24){
       q.a=Math.atan2(dy,dx);q.lejos=true;
-      // el alcance máximo se logra antes de salirse de la pantalla, aunque el botón esté junto al borde
-      const tope=Math.max(32,Math.min(130,hastaElBorde(q.x0,q.y0,q.a,0,0,innerWidth,innerHeight)-6));
+      // misma sensibilidad en todas las direcciones: la marca el espacio que hay a la derecha del botón
+      const tope=Math.max(70,Math.min(110,innerWidth-q.x0-6));
       q.k=Math.min(1,(d-24)/(tope-24));
     }else if(q.lejos)q.a=null;
   });
