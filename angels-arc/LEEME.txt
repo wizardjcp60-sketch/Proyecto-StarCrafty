@@ -81,7 +81,7 @@ REGLAS
   absorbe 30 de daño antes de tocar tu vida y se agota solo con golpes. Otro escudo lo
   rellena; se pierde al terminar la oleada.
 - Cada oleada abre con un cartel (OLEADA N, ¡COMIENZA!) de 2.4 s; nadie se mueve ni ataca.
-- 22 oleadas. Las normales duran 25 segundos; las de jefe terminan al derrotarlo y dan
+- 28 oleadas. Las normales duran 25 segundos; las de jefe terminan al derrotarlo y dan
   20 estrellas (según la dificultad). Sobrevivir a todas es ganar.
 - Cada enemigo eliminado suelta una estrellita dorada (vale 2).
 - Entre oleadas, la tienda ofrece 3 mejoras al azar. Con nivel máximo (dejan de salir al llegar a él):
@@ -110,7 +110,12 @@ JEFES (const JEFES; la vida indicada es la de Normal)
   En fase 2 caen púas sin parar bajo el ángel. Bajo 25 %: FURIA FINAL (casi sin pausas).
 - Oleada 19: Solaria, La Emperatriz del Sol (13000). Lluvia Solar, Ráfaga de Fuego, Ondas de Fuego
   Solar y Explosión de Supernova (sal del círculo). Furia al 50 %. Regala la Chispa Solar.
-- Oleada 22: Abadón, Rey de la Ruina (6500), el jefe final.
+- Oleada 25: Cerbero, Guardián del Inframundo (20000). Ver moverCerbero y dibujarCerbero.
+  Entra encadenado y rompe las cadenas. Cinco fases, una cada 20 % de vida (ver const CER_F).
+  Cinco temas (CER_TEMAS y musCerbero) y sonidos propios: cerCadenaRota, cerLadrido, cerGrunido,
+  cerRugido y cerSonidoMuerte. Los efectos siguen la barra Efectos y el botón Sonido.
+  Suelta el Colmillo de Cerbero (flecha perforante triple).
+- Oleada 28: Abadón, Rey de la Ruina (6500), el jefe final.
 
 RELIQUIAS (const RELIQUIAS; las suelta cada jefe y son pasivas)
 - Corazón de Piedra (Gárgola): bloquea un golpe cada 20 s.
@@ -454,3 +459,8 @@ CAMBIOS
 - 23/12/2026: en Opciones se elige la resolución de dibujo: Normal (900×600), 720p (1080×720) o 1080p (1620×1080); se guarda.
 - 23/12/2026: colisiones en la arena de la Sirena: borde de rocas, escalera, antorchas, columnas y
   estatuas son sólidos (const ARENA_MAR, function chocarMar).
+- 23/12/2026: Sylvanna: el ataque de los ciervos usa el nuevo ciervo verde animado cuadro a cuadro en 8 direcciones.
+- 23/12/2026: escenario de Sylvanna animado: cataratas con espuma, copas de árboles que se mecen y hojas al viento (función fondoBosque).
+- 23/12/2026: regalo de Sylvanna: Semilla de Vida (imagen enviada, sin fondo negro). Cada 10 s cura el 8 % de la vida máxima; no revive.
+- 23/12/2026: Sylvanna: animación más fluida (respiración, rebote, inclinación, gesto de ataque). Corregido: desaparecía al lanzar raíces, parpadeaba entre quieta/caminar/correr, se volteaba sin parar y reaparecía al morir.
+- 23/12/2026: Sylvanna: su muerte ahora suena a viento y hojas.
