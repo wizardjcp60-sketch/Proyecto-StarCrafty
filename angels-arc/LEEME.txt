@@ -464,3 +464,7 @@ CAMBIOS
 - 23/12/2026: regalo de Sylvanna: Semilla de Vida (imagen enviada, sin fondo negro). Cada 10 s cura el 8 % de la vida máxima; no revive.
 - 23/12/2026: Sylvanna: animación más fluida (respiración, rebote, inclinación, gesto de ataque). Corregido: desaparecía al lanzar raíces, parpadeaba entre quieta/caminar/correr, se volteaba sin parar y reaparecía al morir.
 - 23/12/2026: Sylvanna: su muerte ahora suena a viento y hojas.
+- 24/12/2026: Sylvanna: colisión con la forma del césped; ya no se atraviesan los lados (const ARENA_BOSQUE).
+- 24/12/2026: voces de los jefes al hablar, estilo Deltarune / Animal Crossing, con un tono propio para cada uno (const VOCES, function vozJefe). Usan la barra Efectos.
+
+- 24/12/2026: sonidos de muerte de los jefes rehechos: uno propio para cada uno, volumen parejo con limitador y de 2.4 a 3.2 s; ahora usan la barra Efectos (const MUERTES, function muerteJefe).
