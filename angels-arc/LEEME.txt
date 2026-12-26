@@ -477,3 +477,8 @@ CAMBIOS
 - 26/12/2026: tienda: botón «Reiniciar tienda» para cambiar las mejoras; cuesta 3, 6, 9… estrellas y vuelve a 3 en la siguiente tienda (const REINICIO).
 - 26/12/2026: menú de skins en la portada con vista animada de cada personaje (function menuSkins).
 - 26/12/2026: tienda: bloquear oferta, rarezas, mejoras de guadaña, pactos oscuros, caja misteriosa, oferta -50 %, pluma fénix (40 estrellas, una vez por partida) y premio por ahorrar (máx. 5).
+- 26/12/2026: tienda: mejoras de arco (lluvia más grande, flechas de fuego, disparo doble, perforante explosiva); rebote y hielo ya no salen con la guadaña.
+- 26/12/2026: tienda: botón «Ver mejoras» con todo lo comprado (function verMejoras).
+- 26/12/2026: interfaz renovada (tema «santuario»): marcador en una sola barra, habilidades grandes, tienda con tarjetas y portada ordenada.
+- 26/12/2026: equilibrio de la tienda: topes y precios crecientes (const TOPES), disparo doble al 65 %, pacto y furia más débiles y de una vez, caja y reinicio más caros.
+- 26/12/2026: equilibradas el resto de mejoras de la tienda: curar, crítico, rebote, hielo, hadita, giro y lluvia grandes, pluma fénix y premio por ahorrar.
