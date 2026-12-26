@@ -482,3 +482,7 @@ CAMBIOS
 - 26/12/2026: interfaz renovada (tema «santuario»): marcador en una sola barra, habilidades grandes, tienda con tarjetas y portada ordenada.
 - 26/12/2026: equilibrio de la tienda: topes y precios crecientes (const TOPES), disparo doble al 65 %, pacto y furia más débiles y de una vez, caja y reinicio más caros.
 - 26/12/2026: equilibradas el resto de mejoras de la tienda: curar, crítico, rebote, hielo, hadita, giro y lluvia grandes, pluma fénix y premio por ahorrar.
+
+- 26/12/2026: Nyxara: dos mapas nuevos (fase 1 y fase 2), suelo pisable ajustado y transición nueva: el vórtice se traga el escenario y el nuevo estalla desde el centro (función cambioVacio).
+- 26/12/2026: mapas de Nyxara animados: vórtice y agujeros negros giratorios, cristales con brillo y estrellas que parpadean (función mapaVivo).
+- 26/12/2026: música nueva de Nyxara: vals de caja de música (fase 1), marcha con coro y soprano (fase 2) y golpe de cambio de fase (musNyx1, musNyx2, cambioNyx).
