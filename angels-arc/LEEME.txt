@@ -468,3 +468,12 @@ CAMBIOS
 - 24/12/2026: voces de los jefes al hablar, estilo Deltarune / Animal Crossing, con un tono propio para cada uno (const VOCES, function vozJefe). Usan la barra Efectos.
 
 - 24/12/2026: sonidos de muerte de los jefes rehechos: uno propio para cada uno, volumen parejo con limitador y de 2.4 a 3.2 s; ahora usan la barra Efectos (const MUERTES, function muerteJefe).
+- 25/12/2026: guadaña: borde negro completado en el ala y la cabeza del ángel (hoja GUADANA).
+- 25/12/2026: guadaña: primera habilidad, Tajo de luz (Q): sale, vuelve y golpea a la ida y a la vuelta (recarga 6 s, const TAJOLUZ).
+- 25/12/2026: Tajo de luz: sin la bola de brillo; ahora deja una estela.
+- 25/12/2026: guadaña: Giro de 360° (R) en lugar de la lluvia: atrae enemigos y hace daño (recarga 15 s, const GIRO).
+- 26/12/2026: guadaña: habilidad final Guadaña del Amanecer (T), con la misma carga y daño que la Flecha del Amanecer (function finalGuadana).
+- 26/12/2026: guadaña: efectos mejorados (cortes en cruz, ondas de choque y plumas de luz en el tajo, el giro y la final).
+- 26/12/2026: tienda: botón «Reiniciar tienda» para cambiar las mejoras; cuesta 3, 6, 9… estrellas y vuelve a 3 en la siguiente tienda (const REINICIO).
+- 26/12/2026: menú de skins en la portada con vista animada de cada personaje (function menuSkins).
+- 26/12/2026: tienda: bloquear oferta, rarezas, mejoras de guadaña, pactos oscuros, caja misteriosa, oferta -50 %, pluma fénix (40 estrellas, una vez por partida) y premio por ahorrar (máx. 5).
