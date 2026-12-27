@@ -254,6 +254,7 @@ body.tactil.viendo-intro canvas#c{position:fixed;z-index:30;left:50%;top:50%;tra
       <div class="portada-sec">
         <button id="portada-dificultad">⚔️ Dificultad: Normal</button>
         <button id="portada-arma">🏹 Arma: Arco de luz</button>
+        <button id="portada-habilidad">✨ Habilidades</button>
         <button id="portada-skin">👼 Skin: Original</button>
         <button id="portada-apuntado">🎯 Apuntado: asistido</button>
         <button id="portada-opciones">⚙️ Opciones</button>
@@ -833,7 +834,7 @@ function reiniciar(){
 function siguiente(){
   muerte=null;punteria=null;
   oleada++;tiempo=25;spawn=0;reloj=0;enemigos=[];balas=[];cosas=[];muertos=[];fuego=[];
-  j.x=450;j.y=JEFES[oleada+0]?440:300;j.cd=0;j.dash=0;j.dcd=0;j.estela=[];j.hoyo=null;j.lazoCd=3;j.origen=null;efectos=[];cadaver=null;despedida=null;finalJefe=null;chispas=[];plumas=[];pilares=[];sacudida=0;escudos=[];proximoEscudo=(5+Math.random()*4)*difActual().escudo;j.escudo=0;j.toma=0;lluvia=null;j.lcd=0;j.reroll=0;j.cajaUsada=false;j.salvo=0;bumeranes=[];torbellino=null;j.intro=INTRO;estallidos=[];pasos=[];marea=[];j.atrapado=0;amanecer=null;j.cielo=0;j.hx=undefined;j.hfin=0;j.hcd=0;j.tiro=0;crearJefe();pausa=false;toque=null;tienda.hidden=true;
+  j.x=450;j.y=JEFES[oleada+0]?440:300;j.cd=0;j.ritmo=0;j.dash=0;j.dcd=0;j.estela=[];j.hoyo=null;j.lazoCd=3;j.origen=null;efectos=[];cadaver=null;despedida=null;finalJefe=null;chispas=[];plumas=[];pilares=[];sacudida=0;escudos=[];proximoEscudo=(5+Math.random()*4)*difActual().escudo;j.escudo=0;j.toma=0;lluvia=null;j.lcd=0;j.reroll=0;j.cajaUsada=false;j.salvo=0;bumeranes=[];torbellino=null;j.intro=INTRO;estallidos=[];pasos=[];marea=[];j.atrapado=0;amanecer=null;j.cielo=0;j.hx=undefined;j.hfin=0;j.hcd=0;j.tiro=0;crearJefe();pausa=false;toque=null;tienda.hidden=true;
 }
 function menu(titulo,opciones){
   punteria=null;
@@ -862,7 +863,7 @@ const EXTRAS=[ // [texto, precio, efecto, [campo, máximo], rareza, condición]
   ['🌧️ Lluvia de flechas más grande',16,j=>j.lluviaExtra=(j.lluviaExtra||0)+1,['lluviaExtra',2],'rara',()=>arma!=='guadana'],
   ['🔥 Flechas de fuego: queman',18,j=>j.flechaFuego=1,['flechaFuego',1],'rara',()=>arma!=='guadana'],
   ['🏹 Disparo doble: dos flechas al 65 %',30,j=>j.doble=1,['doble',1],'legendaria',()=>arma!=='guadana'],
-  ['💣 La flecha perforante explota',26,j=>j.explosiva=1,['explosiva',1],'legendaria',()=>arma!=='guadana'],
+  ['💣 La flecha perforante explota',26,j=>j.explosiva=1,['explosiva',1],'legendaria',()=>arma!=='guadana'&&habilidadQ==='perforante'],
   ['👑 Furia celestial: +6 daño y ataca más rápido',35,j=>{j.dano+=6;j.cadencia*=0.92},null,'legendaria'],
   ['🌀 Giro más grande',16,j=>j.giroExtra=(j.giroExtra||0)+1,['giroExtra',2],'rara',()=>arma==='guadana'],
   ['🌙 Un tajo de luz extra',32,j=>j.tajoDoble=1,['tajoDoble',1],'legendaria',()=>arma==='guadana'],
@@ -1073,8 +1074,50 @@ function dibujarEstallidos(){
   }
   ctx.restore();
 }
+// HABILIDAD DE LA Q (solo con arco): se elige en el menú principal «Habilidades»
+let habilidadQ='perforante';try{const g=localStorage.getItem('angelsArcHabilidadQ');if(g==='aceleracion'||g==='explosion')habilidadQ=g;}catch{}
+// Aceleración celestial: pasiva, igual que la runa Ritmo letal de Wild Rift (ataque a distancia)
+const ACEL={carga:0.064,max:6,expira:6,rayo:[6,24],porVel:0.67};
+const usaAcel=()=>arma!=='guadana'&&habilidadQ==='aceleracion';
+const bonoAcel=()=>usaAcel()?ACEL.carga*(j.ritmo||0):0;
+// daño del proyectil: crece con la oleada (hace de nivel) y con la velocidad de ataque extra
+const danoRayo=()=>{const nivel=Math.min(1,(oleada-1)/(OLEADAS-1)),vel=Math.max(0,0.7/j.cadencia*(1+bonoAcel())-1);
+  return (ACEL.rayo[0]+(ACEL.rayo[1]-ACEL.rayo[0])*nivel)*(1+vel*ACEL.porVel);};
+// Explosión divina: pasiva. Los básicos estallan y se ataca más rápido
+const EXPLOSION={velAtaque:0.25,radio:70,dano:0.4};
+const usaExplosion=()=>arma!=='guadana'&&habilidadQ==='explosion';
+function explotarDivina(x,y,dano){
+  onda(x,y,EXPLOSION.radio);chispear(x,y,'#fff3a0',8,170);
+  for(const v of enemigos){
+    if(v.hp<=0||v.piedra||Math.hypot(v.x-x,v.y-y)>EXPLOSION.radio+v.r)continue;
+    v.hp-=dano*EXPLOSION.dano;if(v.hp<=0)cosas.push({x:v.x,y:v.y});
+  }
+}
+function moverAceleracion(dt){
+  if(j.ritmo&&(j.ritmoT-=dt)<=0)j.ritmo=0;
+  // el proyectil sale en diagonal y curva hacia su objetivo
+  for(const b of balas){
+    const z=b.sigue;if(!z||z.hp<=0||!enemigos.includes(z))continue;
+    const a=Math.atan2(b.dy,b.dx),d=Math.atan2(z.y-b.y,z.x-b.x)-a,g=a+Math.max(-9*dt,Math.min(9*dt,Math.atan2(Math.sin(d),Math.cos(d))));
+    b.dx=Math.cos(g)*600;b.dy=Math.sin(g)*600;
+  }
+}
+function sumarRitmo(){
+  if(!usaAcel())return;
+  j.ritmo=Math.min(ACEL.max,(j.ritmo||0)+1);j.ritmoT=ACEL.expira;
+}
+function menuHabilidades(){
+  const opcion=(id,texto)=>[`${habilidadQ===id?'✅ ':''}${texto}`,true,()=>{habilidadQ=id;try{localStorage.setItem('angelsArcHabilidadQ',id);}catch{}menuHabilidades();}];
+  menu('Habilidad de la Q (arco)',[
+    opcion('perforante','➶ Flecha perforante: atraviesa enemigos con triple daño'),
+    opcion('aceleracion','⚡ Aceleración celestial (pasiva): cada acierto acelera tu ataque; con 6 cargas, proyectil extra'),
+    opcion('explosion','💥 Explosión divina (pasiva): tus ataques explotan y atacas 25 % más rápido'),
+    ['Volver',true,inicio]]);
+}
+document.getElementById('portada-habilidad').onclick=()=>{activarAudio();sonar('boton');menuHabilidades();};
 function perforante(){
   if(pausa||congelado()||j.intro>0||j.cd>0||enEntrada())return;
+  if(usaAcel()||usaExplosion())return; // es pasiva
   // Apunta al cuadrado más cercano; sin enemigos, hacia donde miras
   const e=[...enemigos].sort((a,b)=>Math.hypot(a.x-j.x,a.y-j.y)-Math.hypot(b.x-j.x,b.y-j.y))[0];
   const a=conRaton()?Math.atan2(raton.y-j.y,raton.x-j.x):e?Math.atan2(e.y-j.y,e.x-j.x):Math.atan2(j.my||0,j.mx||(j.my?0:1));
@@ -1806,7 +1849,7 @@ function moverJuego(dt){
   if(tajo)tajo.t+=dt;
   if(arma==='guadana'){if(reloj<=0&&!enEntrada())atacarGuadana();}
   else if(reloj<=0&&!enEntrada()&&(enemigos.length||conRaton())){
-    reloj=j.cadencia*(conRaton()?MANUAL.cadencia:1);j.tiro=0.35;sonar('flecha');
+    reloj=j.cadencia*(conRaton()?MANUAL.cadencia:1)/(1+bonoAcel()+(usaExplosion()?EXPLOSION.velAtaque:0));j.tiro=0.35;sonar('flecha');
     const libres=enemigos.filter(e=>!e.piedra); // no apuntar a lo inmune
     const cerca=[...(libres.length?libres:enemigos)].sort((a,b)=>Math.hypot(a.x-j.x,a.y-j.y)-Math.hypot(b.x-j.x,b.y-j.y));
     for(let i=0;i<j.armas;i++){
@@ -1815,10 +1858,16 @@ function moverJuego(dt){
       const a=conRaton()?Math.atan2(raton.y-j.y,raton.x-j.x)+(i-(j.armas-1)/2)*0.18:Math.atan2(e.y-j.y,e.x-j.x);
       if(!i)j.mira=Math.cos(a);
       if(!i&&j.perla&&(j.cuenta=(j.cuenta||0)+1)%5===0)olas.push({x:j.x,y:j.y,a,t:0,tocados:new Set()});
-      for(const d of (j.doble?[-9,9]:[0]))balas.push({x:j.x-Math.sin(a)*d,y:j.y+Math.cos(a)*d,dx:Math.cos(a)*500,dy:Math.sin(a)*500,t:1,dano:j.dano*(j.doble?0.65:1)*(conRaton()?MANUAL.dano:1),crit:(j.crit||0)*0.12,rebotes:j.rebote||0,hielo:j.hielo||0,fuego:j.flechaFuego||0,tocados:new Set()});
+      const tiro={};
+      for(const d of (j.doble?[-9,9]:[0]))balas.push({basico:tiro,x:j.x-Math.sin(a)*d,y:j.y+Math.cos(a)*d,dx:Math.cos(a)*500,dy:Math.sin(a)*500,t:1,dano:j.dano*(j.doble?0.65:1)*(conRaton()?MANUAL.dano:1),crit:(j.crit||0)*0.12,rebotes:j.rebote||0,hielo:j.hielo||0,fuego:j.flechaFuego||0,tocados:new Set()});
+      // ritmo al máximo: flecha diagonal extra, alternando de lado
+      if(!i&&usaAcel()&&j.ritmo>=ACEL.max){
+        j.lado=-(j.lado||1);const g=a+0.7*j.lado;
+        balas.push({x:j.x,y:j.y,dx:Math.cos(g)*600,dy:Math.sin(g)*600,t:1.2,dano:danoRayo(),sigue:conRaton()?null:e,crit:0,rebotes:0,hielo:0,fuego:0,tocados:new Set()});
+      }
     }
   }
-  moverBumeranes(dt);moverQuema(dt);j.salvo=Math.max(0,(j.salvo||0)-dt);
+  moverBumeranes(dt);moverQuema(dt);moverAceleracion(dt);j.salvo=Math.max(0,(j.salvo||0)-dt);
   moverGiro(dt);
   for(const b of balas){
     b.x+=b.dx*dt;b.y+=b.dy*dt;b.t-=dt;
@@ -1839,6 +1888,7 @@ function moverJuego(dt){
     const e=enemigos.find(e=>e.hp>0&&!b.tocados?.has(e)&&Math.hypot(e.x-b.x,e.y-b.y)<e.r+5);
     if(e){sonar('golpe');b.t=0;
       const critico=!e.piedra&&Math.random()<(b.crit||0);
+      if(!e.piedra&&b.basico&&!b.basico.contado){b.basico.contado=true;sumarRitmo();}
       if(!e.piedra){
         e.hp-=b.dano*(critico?2:1);
         if(b.fuego)e.quema=3;
@@ -1846,6 +1896,7 @@ function moverJuego(dt){
       }
       chispear(b.x,b.y,e.piedra?'#ccc':critico?'#ff5a3c':b.hielo?'#9fe4ff':'#ffd92e',critico?14:4,critico?200:90);
       if(e.hp<=0)cosas.push({x:e.x,y:e.y});
+      if(b.basico&&!e.piedra&&usaExplosion())explotarDivina(e.x,e.y,b.dano*(critico?2:1));
       if(b.rebotes>0&&!e.piedra){ // salta al enemigo más cercano que no haya tocado, con 70 % del daño
         b.tocados.add(e);
         let otro=null,mejor=220;
@@ -2654,11 +2705,14 @@ function dibujar(){
   boton3.textContent=j.lcd>0?`${arma==='guadana'?'Giro':'Lluvia'} ${Math.ceil(j.lcd)}`:arma==='guadana'?(tactil?'🌀 Giro':'🌀 Giro de guadaña (R)'):tactil?'🏹 Lluvia':'🏹 Lluvia de flechas (R)';
   boton1.disabled=j.cd>0;
   boton1.textContent=j.cd>0?(tactil?`${Math.ceil(j.cd)} s`:`Recargando ${Math.ceil(j.cd)}`):arma==='guadana'?(tactil?'🌙 Tajo':'Tajo de luz (Q)'):tactil?'➶ Flecha':'Flecha perforante (Q)';
+  if(usaAcel()){boton1.disabled=true;boton1.textContent=`⚡ ${j.ritmo||0}/${ACEL.max}${tactil?'':' · Aceleración (pasiva)'}`;
+    for(let i=0;i<ACEL.max;i++)bola(j.x-30+i*12,j.y+30,4,i<(j.ritmo||0)?'#9fe4ff':'#2b3152');}
   for(let i=1;i<j.armas;i++){const a=i*6.28/j.armas;bola(j.x+Math.cos(a)*48,j.y-18+Math.sin(a)*48,5,'#ffd92e');}
   const parte=Math.max(0,j.hp/j.max),color=parte>0.5?'#3ddc68':parte>0.25?'#ffb020':'#ff4d4d';
   const html=`<div class="dato">Oleada · ${difActual().nombre}<b>${oleada}/${OLEADAS}${JEFES[oleada]?' 💀':''}</b></div><div class="dato">Tiempo<b>${JEFES[oleada]?'JEFE':Math.max(0,Math.ceil(tiempo))+' s'}</b></div><div class="dato">Vida<b>${Math.max(0,Math.ceil(j.hp))}/${j.max}</b><div class="barra"><i style="width:${parte*100}%;background:${color}"></i></div></div><div class="dato">Materiales<b>⭐ ${j.mat}</b></div>`;
   if(html!==hud)info.innerHTML=hud=html;
-  const carga=100-(j.cd||0)/RECARGA*100;
+  if(usaExplosion()){boton1.disabled=true;boton1.textContent=tactil?'💥 Explosión':'💥 Explosión divina (pasiva)';}
+  const carga=usaExplosion()?100:usaAcel()?(j.ritmo||0)/ACEL.max*100:100-(j.cd||0)/RECARGA*100;
   boton1.style.background=`linear-gradient(90deg,#6b5320 ${carga}%,#2b3152 ${carga}%)`;
 }
 // Presentación de entrada: escena celestial animada, título y transición de luz
@@ -5769,6 +5823,7 @@ function soltarHabilidad(){
 function dibujarPunteria(){
   apuntarConRaton();
   if(!punteria||punteria.a===null||pausa)return;
+  if(punteria.hab==='perforante'&&(usaAcel()||usaExplosion()))return;
   if(arma==='guadana'&&punteria.hab==='lluvia'){ctx.save();ctx.lineWidth=3;ctx.strokeStyle='#ffd92e';ctx.setLineDash([14,10]);ctx.beginPath();ctx.arc(j.x,j.y-12,radioGiro(),0,7);ctx.stroke();ctx.restore();return;}
   const o=objetivoApuntado(),largo=punteria.hab==='perforante'?(arma==='guadana'?TAJOLUZ.alcance:1000):punteria.hab==='dash'?DASH.velocidad*DASH.duracion:Math.hypot(o.x-j.x,o.y-j.y);
   ctx.save();ctx.lineCap='round';

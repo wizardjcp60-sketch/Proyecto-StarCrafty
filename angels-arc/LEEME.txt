@@ -8,6 +8,12 @@ CONTROLES
 - Moverse: WASD, teclas de flecha o arrastrar con el dedo/mouse.
 - Disparo normal: automático. En el menú o la tienda eliges asistido (enemigo más cercano) o manual (hacia el mouse).
 - Flecha perforante: tecla Q o su botón. Atraviesa enemigos, triple daño, 6 s de recarga.
+- Aceleración celestial: pasiva que se elige en «Habilidades» en lugar de la flecha perforante.
+  Como Ritmo letal: cada básico acertado suma +6.4 % de velocidad (máx. 6 cargas, 6 s).
+  Al máximo, cada ataque lanza además un proyectil.
+- Explosión divina: pasiva que se elige en «Habilidades» en lugar de la flecha perforante.
+  Cada básico estalla (40 % del daño del golpe en área, también al objetivo) y atacas 25 % más
+  rápido. Ver const EXPLOSION. Solo con arco.
 - Lluvia de flechas: tecla R o su botón. 4 descargas en una zona (en manual, en la mira;
   en asistido, sobre el grupo más grande). Cada una hace 1.5 veces tu daño. 15 s de recarga.
 - Flecha del Amanecer (ataque final): tecla T o su botón, con la barra de luz llena.
